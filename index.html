@@ -92,6 +92,15 @@
   .scale3 button{flex:1; padding:11px 4px; border-radius:999px; border:1.5px solid var(--line); background:var(--field); color:var(--ink-dim); font-family:var(--font); font-weight:800; font-size:12px; cursor:pointer;}
   .scale3 button.selected{background:var(--soreness); border-color:var(--soreness); color:#fff;}
   .scale3 button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .sick3{display:flex; gap:6px;}
+  .sick3 button{flex:1; padding:11px 4px; border-radius:999px; border:1.5px solid var(--line); background:var(--field); color:var(--ink-dim); font-family:var(--font); font-weight:800; font-size:12px; cursor:pointer; line-height:1.2;}
+  .sick3 button[data-sick="0"].selected{background:var(--good); border-color:var(--good); color:#0f2429;}
+  .sick3 button[data-sick="1"].selected{background:var(--mid); border-color:var(--mid); color:#0f2429;}
+  .sick3 button[data-sick="2"].selected{background:var(--low); border-color:var(--low); color:#fff;}
+  .sick3 button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .sick-hint{font-size:12px; color:var(--ink-dim); margin:8px 2px 0; line-height:1.45;}
+  .sick-tag{display:inline-block; margin-left:6px; font-size:10px; font-weight:800; color:var(--low); border:1px solid var(--low); padding:1px 7px; border-radius:999px; vertical-align:1px;}
+  .sick-tag.cold{color:var(--mid); border-color:var(--mid);}
 
   .loc-row{margin-bottom:18px;}
   .loc-label{font-size:13px; font-weight:700; color:var(--ink-dim); margin-bottom:8px;}
@@ -543,6 +552,16 @@
     </div>
 
     <div class="field">
+      <div class="field-head"><span class="icon-badge" style="background:var(--low)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/></svg></span><label data-i18n="sickLabel">Health today</label></div>
+      <div class="sick3" role="group">
+        <button type="button" data-sick="0" class="selected" data-i18n="sickNo">Healthy</button>
+        <button type="button" data-sick="1" data-i18n="sickCold">Cold (head only)</button>
+        <button type="button" data-sick="2" data-i18n="sickYes">Sick / fever</button>
+      </div>
+      <p class="sick-hint" data-i18n="sickHint">Head only = runny nose, scratchy throat. Sick = fever, aching body, chest cough or stomach bug.</p>
+    </div>
+
+    <div class="field">
       <label data-i18n="nigLabel">Pain / niggle (optional)</label>
       <input type="text" id="niggleInput" placeholder="e.g. left knee, right shoulder">
     </div>
@@ -566,7 +585,7 @@
       <div class="hero-text">
         <div class="hero-kicker" id="heroKicker"></div>
         <h2 id="todaySession"></h2>
-        <div class="hero-tags"><span class="phase-tag" id="phaseTag" hidden></span><span class="adjust-tag" id="adjustTag" hidden></span><span class="adjust-tag down" id="trimTag" hidden>−20%</span></div>
+        <div class="hero-tags"><span class="phase-tag" id="phaseTag" hidden></span><span class="adjust-tag" id="adjustTag" hidden></span><span class="adjust-tag down" id="trimTag" hidden>−20%</span><span class="adjust-tag down" id="comebackTag" hidden></span></div>
       </div>
       <button type="button" class="ready-badge" id="readyBadge" aria-expanded="false" aria-controls="tipPanel">
         <span class="ring" id="readinessRing"><span class="ring-inner"><b id="readinessValue">0</b><span id="readinessWord">ready</span></span></span>
@@ -988,7 +1007,8 @@ const T = {
     updatedDown:"Updated — this session is now easier, and stays that way next time.",
     keptMsg:"Kept as it is — this level fits.", limitMsg:"This session is already at its limit.",
     exOpenLib:"Show in library", exClose:"Close",
-    typeShort:{run:"Intervals", strength:"Strength", sim:"Simulation", easy:"Easy run", upper:"Upper body", long:"Long run", rest:"Mobility"},
+    typeShort:{run:"Intervals", strength:"Strength", sim:"Simulation", easy:"Easy run", upper:"Upper body", long:"Long run", rest:"Mobility", sick:"Sick", sickLight:"Cold", comeback:"Comeback"},
+    sickLabel:"Health today", sickNo:"Healthy", sickCold:"Cold (head only)", sickYes:"Sick / fever", sickHint:"Head only = runny nose, scratchy throat. Sick = fever, aching body, chest cough or stomach bug.", sickTagFull:"sick", sickTagCold:"cold", comebackTag:"Comeback {d}/{n} · −30%", comebackTagLight:"Comeback · −20%", sickTip:"Sick days are not lost days. Your body builds back when you are healthy, not when you push through a fever.", sickLightTip:"Above the neck only: light movement is ok if you feel ok. Anything below the neck or fever: full rest.", comebackTip:"Back after being sick. Loki keeps it easy for a few days, so you don't fall straight back into bed.",
     days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
   },
   de: {
@@ -1100,7 +1120,8 @@ const T = {
     updatedDown:"Angepasst — die Einheit ist jetzt leichter und bleibt es beim nächsten Mal.",
     keptMsg:"Bleibt so — dieses Level passt.", limitMsg:"Diese Einheit ist schon am Limit.",
     exOpenLib:"In Bibliothek zeigen", exClose:"Schließen",
-    typeShort:{run:"Intervalle", strength:"Kraft", sim:"Simulation", easy:"Locker", upper:"Oberkörper", long:"Lang", rest:"Mobility"},
+    typeShort:{run:"Intervalle", strength:"Kraft", sim:"Simulation", easy:"Locker", upper:"Oberkörper", long:"Lang", rest:"Mobility", sick:"Krank", sickLight:"Erkältet", comeback:"Comeback"},
+    sickLabel:"Gesundheit heute", sickNo:"Gesund", sickCold:"Erkältet (nur Kopf)", sickYes:"Krank / Fieber", sickHint:"Nur Kopf = Schnupfen, Halskratzen. Krank = Fieber, Gliederschmerzen, Husten in der Brust oder Magen-Darm.", sickTagFull:"krank", sickTagCold:"erkältet", comebackTag:"Comeback {d}/{n} · −30%", comebackTagLight:"Comeback · −20%", sickTip:"Kranke Tage sind keine verlorenen Tage. Dein Körper baut auf, wenn du gesund bist, nicht wenn du dich durchs Fieber quälst.", sickLightTip:"Nur oberhalb des Halses: leichte Bewegung ist ok, wenn du dich gut fühlst. Alles unterhalb des Halses oder Fieber: komplette Pause.", comebackTip:"Zurück nach der Krankheit. Loki hält es ein paar Tage locker, damit du nicht gleich wieder im Bett liegst.",
     days:["Mo","Di","Mi","Do","Fr","Sa","So"],
   }
 };
@@ -1109,7 +1130,7 @@ const WEEK_TYPES = ["run","strength","sim","easy","upper","long","rest"]; // Mon
 
 let lang = localStorage.getItem("hx_lang") || "en";
 let trainLoc = localStorage.getItem("hx_location") || "gym";
-let checkin = {sleep:null, recovery:null, soreness:null, niggle:""};
+let checkin = {sleep:null, recovery:null, soreness:null, niggle:"", sick:0};
 let settings = {};
 try{ settings = JSON.parse(localStorage.getItem("hx_settings") || "{}"); }catch(e){}
 
@@ -1260,6 +1281,16 @@ document.querySelectorAll(".scale3 button").forEach(btn=>{
     checkin.soreness = parseInt(btn.dataset.val,10);
   });
 });
+
+document.querySelectorAll(".sick3 button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".sick3 button").forEach(b=>b.classList.toggle("selected", b === btn));
+    checkin.sick = parseInt(btn.dataset.sick, 10);
+  });
+});
+function syncSickButtons(){
+  document.querySelectorAll(".sick3 button").forEach(b=>b.classList.toggle("selected", parseInt(b.dataset.sick, 10) === (checkin.sick || 0)));
+}
 
 document.getElementById("niggleInput").addEventListener("input", e=>{
   checkin.niggle = e.target.value.trim();
@@ -1677,7 +1708,40 @@ const LOW_READINESS = {
   de:["Erholungstag (angepasst)", "Die Bereitschaft ist heute niedrig, daher wurde die geplante Einheit gegen aktive Erholung getauscht:\n• 20–30min lockerer Spaziergang\n• 10min Mobility: [[worlds_greatest_stretch]], [[hip_flexor_stretch]]\nHeute Nacht hat Schlaf Vorrang."]
 };
 
+const SICK_SESSIONS = {
+  sick:{
+    en:["Sick day: full rest", "No training today. Your body needs all its energy to get healthy.\n• Sleep and rest as much as you can\n• Drink a lot: water, tea, broth\n• Eat normally, with enough protein\n• A short walk outside only if you have no fever\nTrain again when you have been fever-free for 24 hours (without fever medicine).\nChest pain, a racing heart, shortness of breath, or fever for more than 3 days: see a doctor."],
+    de:["Krank: komplette Pause", "Heute kein Training. Dein Körper braucht die ganze Energie, um gesund zu werden.\n• Schlafen und ausruhen, so viel es geht\n• Viel trinken: Wasser, Tee, Brühe\n• Normal essen, mit genug Protein\n• Kurzer Spaziergang an der Luft nur ohne Fieber\nWieder trainieren, wenn du 24 Stunden fieberfrei bist (ohne Fiebermittel).\nBrustschmerzen, Herzrasen, Atemnot oder Fieber länger als 3 Tage: ab zum Arzt."]
+  },
+  sickLight:{
+    en:["Easy day: cold", "Only symptoms above the neck (runny nose, scratchy throat)? Light movement is ok if you feel ok:\n• 20–30min easy walk or very easy bike, breathing through your nose\n• 10min mobility: [[worlds_greatest_stretch]], [[hip_flexor_stretch]]\nNo intervals, no HYROX, no heavy strength. Feel worse after 10 minutes? Stop and rest.\nFever, aching body or a chest cough: change your check-in to \"Sick / fever\"."],
+    de:["Lockerer Tag: erkältet", "Nur Beschwerden oberhalb des Halses (Schnupfen, Halskratzen)? Leichte Bewegung ist ok, wenn du dich gut fühlst:\n• 20–30min lockerer Spaziergang oder ganz leichtes Radeln, Atmung durch die Nase\n• 10min Mobility: [[worlds_greatest_stretch]], [[hip_flexor_stretch]]\nKeine Intervalle, kein HYROX, kein schweres Krafttraining. Nach 10 Minuten schlechter? Aufhören und ausruhen.\nFieber, Gliederschmerzen oder Husten in der Brust: Check-in auf „Krank / Fieber“ ändern."]
+  },
+  comeback:{
+    en:["Comeback day", "First day after being sick. Start easy, your fitness is still there:\n• 20–30min easy run or bike, HR 120–140, talking pace\n• 10min mobility: [[worlds_greatest_stretch]], [[hip_flexor_stretch]]\nFeel good afterwards? Then tomorrow a bit more. Tired, or symptoms come back? Rest one more day."],
+    de:["Comeback-Tag", "Erster Tag nach der Krankheit. Locker starten, deine Fitness ist noch da:\n• 20–30min lockerer Lauf oder Rad, Puls 120–140, du kannst dabei reden\n• 10min Mobility: [[worlds_greatest_stretch]], [[hip_flexor_stretch]]\nDanach gut gefühlt? Dann morgen etwas mehr. Müde oder Beschwerden kommen zurück? Noch einen Tag Pause."]
+  }
+};
+const SICK_KEYS = ["sick", "sickLight"];
+function isSickKey(k){ return SICK_KEYS.includes(k); }
+// Comeback after sickness: look back for the last sick day. A fever / full-sick run gets one easy day per sick day (+1, max 5):
+// day 1 = comeback session, the rest = planned session at 70 %. A cold only: one day at 80 %.
+function comebackInfo(){
+  if((checkin.sick || 0) > 0) return null;
+  const log = readLog();
+  const back = n => { const x = new Date(); x.setDate(x.getDate() - n); return log[dayKey(x)]; };
+  for(let b = 1; b <= 14; b++){
+    const e = back(b);
+    if(!(e && e.sick)) continue;
+    let full = 0;
+    for(let j = b; j < b + 21; j++){ const x = back(j); if(x && x.sick){ if(x.sick === 2) full++; } else break; }
+    const len = full ? Math.min(full + 1, 5) : 1;
+    return b <= len ? {day:b, len, full} : null;
+  }
+  return null;
+}
 function getSession(type, loc){
+  if(SICK_SESSIONS[type]) return SICK_SESSIONS[type];
   const list = SESSIONS[type][loc] || SESSIONS[type].gym;
   return list[weekNumber(new Date()) % list.length];
 }
@@ -1740,6 +1804,10 @@ function renderToday(){
   const swapped = !!readOverrides()[dayKey()];
   let planKey = plannedType(new Date());
   if(readiness < 40 && !swapped) planKey = "lowReadiness";
+  const sickLvl = checkin.sick || 0, cb = comebackInfo();
+  if(sickLvl === 2) planKey = "sick";
+  else if(sickLvl === 1) planKey = "sickLight";
+  else if(cb && cb.full && cb.day === 1 && planKey !== "rest") planKey = "comeback";
   lastPlanKey = planKey;
   const sess = planKey === "lowReadiness" ? LOW_READINESS : getSession(planKey, trainLoc);
   const [name, tpl] = sess[lang];
@@ -1755,9 +1823,21 @@ function renderToday(){
   document.getElementById("readinessRing").style.setProperty("--pct", readiness);
   document.getElementById("heroKicker").textContent = T[lang].todayK + " · " + T[lang].typeShort[planKey === "lowReadiness" ? "rest" : planKey];
   document.getElementById("todaySession").innerHTML = sess.ex ? exLink(sess.ex, name) : esc(name);
-  document.getElementById("todayDetail").innerHTML = renderTemplate(tpl, planKey, level, trimmed ? 0.8 : 1);
-  document.getElementById("trimTag").hidden = !trimmed;
+  // Comeback after sickness: planned session at 70 % (fever) or 80 % (cold).
+  const cbFactor = cb && scalable && planKey !== "rest" && planKey !== "comeback" ? (cb.full ? 0.7 : 0.8) : 1;
+  const factor = Math.min(trimmed ? 0.8 : 1, cbFactor);
+  document.getElementById("todayDetail").innerHTML = renderTemplate(tpl, planKey, level, factor);
+  document.getElementById("trimTag").hidden = !trimmed || cbFactor < 1;
+  const cbTag = document.getElementById("comebackTag");
+  cbTag.hidden = !(cb && (cbFactor < 1 || planKey === "comeback"));
+  cbTag.textContent = cb ? (cb.full ? T[lang].comebackTag.replace("{d}", cb.day).replace("{n}", cb.len) : T[lang].comebackTagLight) : "";
+  if(planKey === "comeback") cbTag.textContent = cbTag.textContent.replace(" · −30%", "");
   renderTip(planKey, readiness);
+  if(isSickKey(planKey) || cb){
+    const tipTxt = planKey === "sick" ? T[lang].sickTip : planKey === "sickLight" ? T[lang].sickLightTip : T[lang].comebackTip;
+    document.getElementById("tipText").innerHTML = PAW_SVG + `<span>${esc(tipTxt)}</span>`;
+    document.getElementById("fullToggle").hidden = true;
+  }
 
   const tag = document.getElementById("adjustTag");
   if(level){
@@ -1793,6 +1873,16 @@ function renderToday(){
   renderDone();
   renderBonus();
   renderMotto();
+  renderSickState(planKey);
+}
+// Sick day: no Pau!, no swap, no feedback. Cold day: Pau! for the easy walk is fine, but no swapping into hard work.
+function renderSickState(planKey){
+  const e = todayEntry() || {};
+  if(planKey === "sick"){
+    ["pauBtn","swapBtn","ownBtn","feedbackBox","bonusCard"].forEach(id => { const el = document.getElementById(id); if(el) el.hidden = true; });
+  } else if(planKey === "sickLight" || planKey === "comeback"){
+    ["swapBtn","bonusCard"].forEach(id => { const el = document.getElementById(id); if(el) el.hidden = true; });
+  }
 }
 
 function checkNiggleStreak(){
@@ -1892,7 +1982,8 @@ function renderCheckinState(collapsed){
     const head = checkin.mode === "feel" && checkin.fs
       ? `<span><b>${T[lang].sumSleep}</b>${S.fs[checkin.fs - 1]}</span><span><b>${T[lang].sumEnergy}</b>${S.fe[checkin.fe - 1]}</span><span><b>${T[lang].sumStress}</b>${S.fst[checkin.fst - 1]}</span>`
       : `<span><b>${T[lang].sumSleep}</b>${checkin.sleep}</span><span><b>${recLabel(checkin.brand, true)}</b>${checkin.recovery}</span>`;
-    sum.innerHTML = head + `<span>${T[lang][soreKey]}</span><span>${T[lang][locKey]}</span>`;
+    const sickChip = checkin.sick ? `<span><b>${T[lang][checkin.sick === 2 ? "sickYes" : "sickCold"]}</b></span>` : "";
+    sum.innerHTML = sickChip + head + `<span>${T[lang][soreKey]}</span><span>${T[lang][locKey]}</span>`;
   }
 }
 document.getElementById("editCheckinBtn").addEventListener("click", ()=> renderCheckinState(false));
@@ -2025,7 +2116,8 @@ const MOTTO = {
     todayDone:["Pau hana!","Work's done.","Enjoy the rest of your day, {name}."],
     todayFiery:["E ikaika!","Be strong today.","Your session is ready. Give it everything, {name}."],
     todayCalm:["Mālama kou kino","Take care of your body.","Easy does it today. Listen to how you feel, {name}."],
-    todayRest:["Hoʻomaha","Time to recover.","Mobility day: move slow, breathe deep, {name}."]
+    todayRest:["Hoʻomaha","Time to recover.","Mobility day: move slow, breathe deep, {name}."],
+    todaySick:["Hoʻōla","Get well soon.","Rest is training today, {name}. I'll keep your spot warm."]
   },
   de:{
     progressNone:["E hoʻāʻo!","Probier's einfach.","Trag deine erste Bestzeit ein und deine Sonne beginnt zu leuchten."],
@@ -2043,7 +2135,8 @@ const MOTTO = {
     todayDone:["Pau hana!","Arbeit erledigt.","Genieß den Rest des Tages, {name}."],
     todayFiery:["E ikaika!","Sei stark heute.","Deine Einheit wartet. Gib alles, {name}."],
     todayCalm:["Mālama kou kino","Pass auf deinen Körper auf.","Heute locker. Hör auf dein Gefühl, {name}."],
-    todayRest:["Hoʻomaha","Zeit zur Erholung.","Mobility-Tag: langsam bewegen, tief atmen, {name}."]
+    todayRest:["Hoʻomaha","Zeit zur Erholung.","Mobility-Tag: langsam bewegen, tief atmen, {name}."],
+    todaySick:["Hoʻōla","Gute Besserung.","Heute ist Ausruhen dein Training, {name}. Ich halte dir den Platz warm."]
   }
 };
 function coachName(){ return (settings.name || "").trim(); }
@@ -2098,6 +2191,7 @@ function mottoFor(tab){
   const e = log[dayKey()];
   if(!e) return null;
   if(e.done) return fillMotto(M.todayDone, {});
+  if(e.sick) return fillMotto(M.todaySick, {});
   if(e.planKey === "rest") return fillMotto(M.todayRest, {});
   return fillMotto(mood === "fiery" ? M.todayFiery : M.todayCalm, {});
 }
@@ -2144,6 +2238,7 @@ function currentBonus(){
 }
 function renderBonus(){
   const card = document.getElementById("bonusCard");
+  if(isSickKey(lastPlanKey)){ card.hidden = true; return; }
   const r = computeReadiness();
   const suggested = suggestedBonus(r);
   if(!suggested){ card.hidden = true; return; }
@@ -2394,7 +2489,7 @@ function renderWeekPreview(){
     return;
   }
   let html = `<div class="wp-head"><span class="wp-k">${esc((isToday ? t.todayK : weekdayName(d, true)))} · ${esc(t.typeShort[low ? "rest" : ty])}</span>${e && e.done ? `<span class="wp-done">✓ ${esc(t.wpDone)}</span>` : ""}</div><div class="wp-title">${esc(sess[0])}</div>`;
-  if(i < today && !(e && e.done) && !low && ty !== "rest") html += pastActions(i);
+  if(i < today && !(e && e.done) && !low && ty !== "rest" && !isSickKey(ty)) html += pastActions(i);
   else if(i < today && !(e && e.done)) html += `<button type="button" class="link-btn wp-log" id="wpOwnLog" data-day="${i}">${esc(t.ownLogDay)}</button>`;
   if(i < today && e && e.done) html += `<button type="button" class="link-btn dim wp-log" data-pastundo="${i}">${esc(t.wpUndo)}</button>`;
   if(!isToday){
@@ -2467,7 +2562,7 @@ function renderYesterday(){
   const t = T[lang], i = todayIndex() - 1, d = dayDate(i), k = dayKey(d);
   const e = readLog()[k], ty = shownType(d);
   let skipped = null; try{ skipped = localStorage.getItem("hx_yd_skip"); }catch(err){}
-  if((e && e.done) || ty === "rest" || ty === "lowReadiness" || skipped === k){ card.hidden = true; card.innerHTML = ""; return; }
+  if((e && (e.done || e.sick)) || ty === "rest" || ty === "lowReadiness" || isSickKey(ty) || skipped === k){ card.hidden = true; card.innerHTML = ""; return; }
   const sess = getSession(ty, trainLoc)[lang];
   card.innerHTML = `<div class="yd-k">${esc(t.ydK)} · ${esc(t.typeShort[ty] || ty)}</div><div class="yd-title">${esc(sess[0])}</div><p class="yd-q">${esc(t.ydQ)}</p>` +
     pastActions(i) + `<button type="button" class="link-btn dim yd-skip" data-ydskip="${k}">${esc(t.ydSkip)}</button>`;
@@ -2563,7 +2658,7 @@ function saveOwn(){
     localStorage.setItem("hx_log", JSON.stringify(log));
   }catch(err){}
   // Today: ask what happens to the planned session (only if it was a real training and days are left this week).
-  const plannedReal = s.planned && !["rest","lowReadiness"].includes(s.planned) && s.planned !== ownPlanType(own);
+  const plannedReal = s.planned && !["rest","lowReadiness","sick","sickLight","comeback"].includes(s.planned) && s.planned !== ownPlanType(own);
   const future = [];
   for(let i = s.day + 1; i < 7; i++) future.push(i);
   if(s.isToday && plannedReal && future.length){
@@ -2796,7 +2891,8 @@ function restoreToday(){
   try{ log = JSON.parse(localStorage.getItem("hx_log") || "{}"); }catch(e){}
   const e = log[dayKey()];
   if(!e || e.sleep == null || e.recovery == null || e.soreness == null) return;
-  checkin = {sleep:e.sleep, recovery:e.recovery, soreness:e.soreness, niggle:e.niggle || "", mode:e.mode || "watch", brand:e.brand, fs:e.fs, fe:e.fe, fst:e.fst};
+  checkin = {sleep:e.sleep, recovery:e.recovery, soreness:e.soreness, niggle:e.niggle || "", mode:e.mode || "watch", brand:e.brand, fs:e.fs, fe:e.fe, fst:e.fst, sick:e.sick || 0};
+  syncSickButtons();
   renderCheckinMode();
   document.getElementById("sleepInput").value = e.sleep;
   document.getElementById("recoveryInput").value = e.recovery;
@@ -2886,7 +2982,7 @@ function weekSessions(){
   for(let i = 0; i < 7; i++){
     const d = dayDate(i), e = log[dayKey(d)];
     const ty = shownType(d);
-    if(ty === "rest" || ty === "lowReadiness") continue;
+    if(ty === "rest" || ty === "lowReadiness" || isSickKey(ty) || (e && e.sick)) continue;
     planned++;
     if(e && e.done) done++;
   }
@@ -3100,9 +3196,13 @@ document.getElementById("logBtn").addEventListener("click", ()=>{
     const prev = log[dateKey] || {};
     log[dateKey] = {...prev, ...checkin, readiness:computeReadiness(), location:trainLoc, planKey:prev.own ? prev.planKey : lastPlanKey};
     delete log[dateKey].noCheck;
+    if(!checkin.sick) delete log[dateKey].sick;
+    // Changed to "sick" after a Pau!? Then the day is a sick day, not a training day.
+    if(checkin.sick === 2 && !prev.own){ delete log[dateKey].done; delete log[dateKey].doneLevel; delete log[dateKey].donePlan; }
     localStorage.setItem("hx_log", JSON.stringify(log));
     renderHistory();
   }catch(e){}
+  if(typeof renderWeek === "function") renderWeek();
   renderCheckinState(true);
   document.getElementById("todayCard").scrollIntoView({behavior:"smooth", block:"start"});
 });
@@ -3139,7 +3239,7 @@ function renderHistory(){
     const row = document.createElement("div");
     row.className = "history-row";
     row.innerHTML = `<div class="history-badge" style="background:${color}">${r === null ? "–" : r}</div>
-      <div class="history-main"><div class="history-date">${dateKey}${e.done ? `<span class="h-done">✓ ${T[lang].logDone}</span>` : ""}${e.done && e.doneLevel > 0 ? `<span class="h-stars" aria-label="${e.doneLevel} ★">${starStr(e.doneLevel)}</span>` : ""}${e.own ? `<span class="own-tag">${T[lang].ownTag}</span>` : ""}${e.bonusDone ? `<span class="h-bonus">${T[lang].logBonus}</span>` : ""}</div><div class="history-meta">${e.own ? esc(ownTitle(e.own) + " · " + ownSummary(e.own)) + (parts.length ? "<br>" : "") : ""}${parts.join(" · ")}</div></div>
+      <div class="history-main"><div class="history-date">${dateKey}${e.done ? `<span class="h-done">✓ ${T[lang].logDone}</span>` : ""}${e.done && e.doneLevel > 0 ? `<span class="h-stars" aria-label="${e.doneLevel} ★">${starStr(e.doneLevel)}</span>` : ""}${e.sick ? `<span class="sick-tag${e.sick === 1 ? " cold" : ""}">${T[lang][e.sick === 2 ? "sickTagFull" : "sickTagCold"]}</span>` : ""}${e.own ? `<span class="own-tag">${T[lang].ownTag}</span>` : ""}${e.bonusDone ? `<span class="h-bonus">${T[lang].logBonus}</span>` : ""}</div><div class="history-meta">${e.own ? esc(ownTitle(e.own) + " · " + ownSummary(e.own)) + (parts.length ? "<br>" : "") : ""}${parts.join(" · ")}</div></div>
       <div class="history-loc">${locText}</div>`;
     list.appendChild(row);
   });
