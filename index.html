@@ -423,6 +423,43 @@
 
   /* ---------- Bonus session ---------- */
   .bonus{padding:0; overflow:hidden; border-style:dashed; border-color:rgba(46,196,182,0.55);}
+  /* Studio days, equipment, fuel plan, Loki buddy */
+  #setup .chips.studio-days{display:flex; gap:5px; flex-wrap:nowrap;}
+  #setup .chips.studio-days button{flex:1 1 0; min-width:0; padding-left:0; padding-right:0;}
+  .studio-list{display:flex; flex-direction:column; gap:8px; margin-top:10px;}
+  .studio-row{display:grid; grid-template-columns:40px 124px 1fr; gap:8px; align-items:center;}
+  .studio-row .sd{font-weight:800; font-size:14px; color:var(--ink);}
+  .studio-row input,.studio-row select{width:100%; box-sizing:border-box; padding:10px 10px; border-radius:12px; border:1.5px solid var(--line); background:var(--field); color:var(--ink); font-family:var(--font); font-weight:700; font-size:15px;}
+  .studio-fb{margin-top:14px;}
+  .studio-fb .fb-label{margin-bottom:8px;}
+  .studio-fb .feedback-row button[aria-pressed="true"]{background:var(--lagoon); border-color:var(--lagoon); color:var(--lagoon-ink);}
+  .fuel{padding:0; overflow:hidden; border-color:rgba(255,201,74,0.45);}
+  .fuel-head{display:flex; align-items:center; gap:12px; width:100%; padding:16px 18px; background:none; border:0; color:inherit; font-family:var(--font); text-align:left; cursor:pointer;}
+  .fuel-head .fk{font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--sun1);}
+  .fuel-head .ft{font-size:18px; font-weight:800; color:var(--ink); margin-top:2px;}
+  .fuel-head .chev{margin-left:auto; color:var(--sun1); font-weight:800;}
+  .fuel-body{padding:0 18px 16px;}
+  .fuel-time{display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:13.5px; font-weight:700; color:var(--ink-dim);}
+  .fuel-time input{padding:8px 10px; border-radius:12px; border:1.5px solid var(--line); background:var(--field); color:var(--ink); font-family:var(--font); font-weight:800; font-size:15px;}
+  .fuel-row{display:grid; grid-template-columns:64px 1fr; gap:10px; padding:9px 0; border-top:1px solid var(--line);}
+  .fuel-row .t{font-weight:800; font-size:14px; color:var(--sun1);}
+  .fuel-row .w{font-size:14px; line-height:1.45; color:var(--ink);}
+  .fuel-row .w small{display:block; color:var(--ink-dim); font-size:12.5px; margin-top:2px;}
+  .fuel-row.key .t{color:var(--sun3);}
+  .fuel-note{font-size:12px; color:var(--ink-dim); margin:10px 0 0; line-height:1.45;}
+  .recap{border-color:rgba(155,95,192,0.5);}
+  .recap-k{font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--sun4, #9b5fc0);}
+  .recap-title{font-size:19px; font-weight:800; color:var(--ink); margin:3px 0 10px;}
+  .recap-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;}
+  .recap-grid div{background:var(--field); border-radius:14px; padding:10px 8px; text-align:center;}
+  .recap-grid b{display:block; font-size:20px; font-weight:800; color:var(--ink);}
+  .recap-grid span{font-size:11px; font-weight:700; color:var(--ink-dim);}
+  .recap-say{display:flex; gap:8px; align-items:flex-start; font-size:14px; line-height:1.5; color:var(--ink); margin:0 0 10px;}
+  .recap-say svg{flex-shrink:0; width:18px; height:18px; color:var(--accent); margin-top:2px;}
+  .loki-toast{position:fixed; left:50%; bottom:92px; transform:translate(-50%,20px); width:min(92vw,420px); box-sizing:border-box; display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border-radius:18px; background:var(--ink); color:var(--bg); font-size:14.5px; font-weight:700; line-height:1.45; box-shadow:0 12px 30px rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:60;}
+  .loki-toast.show{opacity:1; transform:translate(-50%,0);}
+  .loki-toast svg{flex-shrink:0; width:20px; height:20px; color:var(--accent);}
+  .studio-tag{display:inline-block; margin-left:6px; font-size:10px; font-weight:800; color:var(--lagoon); border:1px solid var(--lagoon); padding:1px 7px; border-radius:999px; vertical-align:1px;}
   .bonus-toggle{width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; background:none; border:none; color:var(--ink); font-family:var(--font); text-align:left; cursor:pointer;}
   .bonus-toggle:focus-visible{outline:2px solid var(--accent); outline-offset:-3px; border-radius:20px;}
   .bonus-head{display:flex; flex-direction:column; gap:2px; min-width:0;}
@@ -579,6 +616,7 @@
     </div>
   </section>
 
+  <section class="card recap" id="recapCard" hidden></section>
   <section class="card yd-card" id="ydCard" hidden aria-live="polite"></section>
   <section class="card hero" id="todayCard" hidden>
     <div class="hero-top">
@@ -621,6 +659,26 @@
       <button type="button" class="update-btn" id="updateBtn" disabled data-i18n="updateBtn">Update session</button>
       <div class="update-status" id="updateStatus" aria-live="polite"></div>
       <div class="level-note" id="levelNote" hidden></div>
+    </div>
+    <div class="feedback-box studio-fb" id="studioFb" hidden>
+      <div class="fb-label" data-i18n="studioFbQ">How hard was the class?</div>
+      <div class="feedback-row" id="studioFbRow">
+        <button type="button" data-eff="easy" data-i18n="effEasy">Easy</button>
+        <button type="button" data-eff="medium" data-i18n="effMedium">Medium</button>
+        <button type="button" data-eff="hard" data-i18n="effHard">Hard</button>
+        <button type="button" data-eff="max" data-i18n="effMax">All out</button>
+      </div>
+    </div>
+  </section>
+  <section class="card fuel" id="fuelCard" hidden>
+    <button type="button" class="fuel-head" id="fuelToggle" aria-expanded="false">
+      <div><div class="fk" data-i18n="fuelKicker">Loki's fuel plan</div><div class="ft" id="fuelTitle"></div></div>
+      <span class="chev" id="fuelChev">▾</span>
+    </button>
+    <div class="fuel-body" id="fuelBody" hidden>
+      <label class="fuel-time"><span data-i18n="fuelTimeLabel">Training starts at</span><input type="time" id="fuelTime" value="18:00"></label>
+      <div id="fuelRows"></div>
+      <p class="fuel-note" id="fuelNote"></p>
     </div>
   </section>
 
@@ -812,6 +870,7 @@
 
 </div>
 
+  <div class="loki-toast" id="lokiToast" role="status" aria-live="polite"></div>
   <nav class="tabbar" id="tabbar" aria-label="Sections">
     <button type="button" data-tab="today" class="active"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13.5a7.5 7.5 0 0 1 15 0"/><path d="M2.5 13.5h19M5 17h14M8 20.5h8"/><path d="M12 2.5v2M4.6 5.6l1.4 1.4M19.4 5.6 18 7"/></svg></span><span data-i18n="navToday">Today</span></button>
     <button type="button" data-tab="progress"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 21 9 10h6l6.5 11z"/><path d="M9 10l1.5 2.5L12 11l1.5 1.5L15 10"/><path d="M12 10V3l4.5 1.8L12 6.6"/></svg></span><span data-i18n="navProgress">Progress</span></button>
@@ -886,6 +945,20 @@
           <label class="sq-hint" for="setupRaceDate" data-i18n="raceDateLabel">Race date (optional)</label>
           <input type="date" id="setupRaceDate">
         </div>
+      </div>
+      <div class="sq">
+        <div class="sq-label" data-i18n="sqStudio">Do you train in a HYROX or CrossFit studio with classes?</div>
+        <div class="chips" data-set="studio"><button type="button" data-v="yes" data-i18n="sqYes">Yes</button><button type="button" data-v="no" data-i18n="sqNo">No</button></div>
+        <div class="sq-sub" id="studioRow" hidden>
+          <div class="sq-hint" data-i18n="sqStudioHint">Tap your fixed class days. Loki plans the rest of the week around them.</div>
+          <div class="chips studio-days" id="studioDayChips"></div>
+          <div class="studio-list" id="studioDayList"></div>
+        </div>
+      </div>
+      <div class="sq">
+        <div class="sq-label" data-i18n="sqEquip">Equipment at home</div>
+        <div class="chips wrap" id="equipChips"></div>
+        <div class="sq-hint" data-i18n="sqEquipHint">Pick everything you have. Nothing? Then your home sessions use only bodyweight.</div>
       </div>
       <div class="sq">
         <div class="sq-label" data-i18n="sqDivision">Division (sets the weights)</div>
@@ -981,17 +1054,17 @@ const T = {
       lead:"I'm Loki, your coach.",
       intro:"Heiko is my best buddy, my owner and the developer of this app. He says hi! But now I'm here for you, and I'll be your best buddy too. Welcome to No Excuses! Each day I check how you feel and give you the right session. Here's how we work together:",
       items:[
-        ["today", "Today", "Every morning, tell me how you slept, how sore you are and where you train. I'll fetch your session for the day. Tap an exercise and I'll show you how it's done."],
+        ["today", "Today", "Every morning, tell me how you slept, how sore you are and where you train. I'll fetch your session for the day. Tap an exercise and I'll show you how it's done. On hard days I add a fuel plan: what to eat, and when."],
         ["pau", "Pau!", "Done? Tap Pau! That's Hawaiian for finished. Then tell me how it felt: too easy, just right or too hard. I'll adjust your next session. Energy left? I always have a bonus session ready."],
         ["progress", "Holomua", "Your progress. Set a best time at every HYROX station and light up all 8 rays of your sun. Your race results live here too."],
         ["log", "Log", "Every session we did together, your readiness trend and your test days."],
         ["library", "Library", "All my exercises with short explanations, plus my notes on strength and race times."],
-        ["profile", "Profile", "Your name, your goals and your training setup. Make a backup here now and then, so nothing gets lost."]
+        ["profile", "Profile", "Your name, your goals and your training setup: your studio class days and the equipment you have at home. Make a backup here now and then, so nothing gets lost."]
       ],
       outro:"One rule between us: no excuses. Not to be perfect, but to keep showing up. Rest days count too. I'm a dog, I know how important naps are."},
     ownBtn:"Did something else", ownTitle:"Own workout", ownWhat:"What did you do?", ownHow:"How hard was it?", ownLong:"How long?", ownMinUnit:"minutes", ownNoteLabel:"Note (optional)", ownNotePh:"e.g. Push day, bench 5×5", ownSave:"Save workout",
     ownIntroToday:"Planned today: {s}. Tell Loki what you did instead.", ownIntroDay:"{d}: tell Loki what you did.",
-    ownKinds:{run:"Run", strength:"Strength", upper:"Upper body", hyrox:"HYROX / sim", engine:"Conditioning", mobility:"Mobility", sport:"Other sport"},
+    ownKinds:{run:"Run", strength:"Strength", upper:"Upper body", hyrox:"HYROX class / sim", engine:"Conditioning", mobility:"Mobility", sport:"Other sport"},
     ownEfforts:{easy:"Easy", medium:"Medium", hard:"Hard"}, ownShort:"Own", ownTag:"own", ownDone:"Own workout done", ownInstead:"Instead of: {s}", ownPrefix:"Own workout: ",
     ownMoveQ:"You skipped the {s}. Move it to another day, or skip it this week?", ownMoveTip:"Loki's tip: move it. ", ownMoveTo:"Move to {d} (instead of {t})", ownSkip:"Skip it this week", ownMoveWhy:{key:"It's your key endurance session of the week.", other:"Keeps your week in balance."},
     ownLogDay:"+ Log a workout for this day", ydK:"Yesterday", ydQ:"Not logged yet. Did you train?", pauPast:"Done as planned", ydSkip:"No, I rested", wpUndo:"Undo", ownShortBtn:"Something else", ownEdit:"Undo", minShort:"min",
@@ -1007,7 +1080,41 @@ const T = {
     updatedDown:"Updated — this session is now easier, and stays that way next time.",
     keptMsg:"Kept as it is — this level fits.", limitMsg:"This session is already at its limit.",
     exOpenLib:"Show in library", exClose:"Close",
-    typeShort:{run:"Intervals", strength:"Strength", sim:"Simulation", easy:"Easy run", upper:"Upper body", long:"Long run", rest:"Mobility", sick:"Sick", sickLight:"Cold", comeback:"Comeback"},
+    typeShort:{run:"Intervals", strength:"Strength", sim:"Simulation", easy:"Easy run", upper:"Upper body", long:"Long run", rest:"Mobility", sick:"Sick", sickLight:"Cold", comeback:"Comeback", studio:"Studio"},
+    sqStudio:"Do you train in a HYROX or CrossFit studio with classes?", sqStudioHint:"Tap your fixed class days. Loki plans the rest of the week around them.",
+    sqEquip:"Equipment at home", sqEquipHint:"Pick everything you have. Nothing? Then your home sessions use only bodyweight.",
+    equip:{kb:"Kettlebell", db:"Dumbbells", bar:"Barbell", pull:"Pull-up bar", band:"Bands", rope:"Jump rope", row:"Rower", ski:"SkiErg", bike:"Bike / air bike", tread:"Treadmill", wb:"Wall ball / med ball", bag:"Sandbag", box:"Box / bench"},
+    studioTypes:{engine:"Engine / endurance", strength:"Strength", sim:"HYROX simulation", hybrid:"Hybrid / mixed"},
+    studioShort:{engine:"Engine", strength:"Strength", sim:"Simulation", hybrid:"Hybrid"},
+    sumStudio:"Studio: {d}", sumEquip:"Home: {n} items", sumEquipNone:"Home: bodyweight",
+    studioFbQ:"How hard was the class?", effEasy:"Easy", effMedium:"Medium", effHard:"Hard", effMax:"All out",
+    effWord:{easy:"easy", medium:"medium", hard:"hard", max:"all out"},
+    studioDone:"Class done", studioTag:"studio",
+    studioTired:"Tired today: go one step lighter in class, 10–20% less weight, controlled pace. That's smart, not soft.",
+    studioFresh:"Fresh today: a good day to push the last round.",
+    fuelKicker:"Loki's fuel plan", fuelTitleHard:"Hard session at {t}: eat for it", fuelTimeLabel:"Training starts at",
+    fuelMeal:"Main meal before training", fuelMealTxt:"About {c} g carbs + {p} g protein, little fat and fibre. For example rice or pasta with chicken, fish or tofu.",
+    fuelEve:"Evening before", fuelEveTxt:"Early session: eat a carb-rich dinner the evening before (rice, pasta, potatoes).",
+    fuelSnack:"Small snack", fuelSnackTxt:"30–50 g fast carbs: a banana + 2 rice cakes with honey, or toast with jam.",
+    fuelEarlySnack:"Quick start", fuelEarlySnackTxt:"Banana or toast with honey and a glass of water. Small is fine.",
+    fuelDrink:"Drink", fuelDrinkTxt:"Bit by bit about {ml} ml of water until the start. Pale urine = good.",
+    fuelCaf:"Caffeine (optional)", fuelCafTxt:"About {mg} mg (≈ 3 mg per kg) 60 min before, e.g. 2 espressos.",
+    fuelNoCaf:"No caffeine or pre-workout today after midday. It would cost you sleep, and sleep is recovery.",
+    fuelDuring:"During", fuelDuringTxt:"0.4–0.8 l of water in small sips. Sweating a lot: add electrolytes.", fuelDuringLong:" Longer than 60–75 min: 30–60 g carbs per hour.",
+    fuelAfter:"Recovery meal", fuelAfterTxt:"Within about an hour: {p} g protein + {c} g carbs + vegetables. For example salmon or eggs with potatoes or rice.",
+    fuelBed:"Before bed", fuelBedTxt:"30–40 g slow protein, e.g. 250 g low-fat quark with berries.",
+    fuelNoteTxt:"Amounts for {kg} kg bodyweight{set}. Guidelines for healthy athletes (ACSM 2016, ISSN), not medical advice.", fuelNoteSet:" (set your weight in Profile)",
+    recapK:"Loki's week review", recapTitleThis:"Your week so far", recapTitleLast:"Last week",
+    recapPau:"Pau!", recapStudio:"Classes", recapReady:"Ø ready", recapSick:"Sick days", recapOwn:"Own workouts",
+    recapGreat:"What a week, {name}! You showed up again and again. I'm proud of you. Rest well, then let's go again.",
+    recapGood:"Solid week, {name}. Not perfect, but strong. Consistency beats perfection, every time.",
+    recapLow:"A quieter week, {name}. That's ok. New week, new chances, and I'm right here with you.",
+    recapSickTxt:"You were sick, {name}. Getting healthy was the most important training. Easy comeback first, then we go again.",
+    recapThanks:"Mahalo, Loki!",
+    buddyPau:["Pau! I'm wagging my tail so hard right now.","Pau! That's my human. High paw!","Done! You earned a long walk and a good dinner.","Pau! Every session is a brick in your HYROX house.","That's how it's done. No excuses, just work."],
+    buddyStudio:["Class done! I could hear you from outside the door.","Pau! Studio crushed. Now: eat, drink, sleep.","That class was tough, and you were tougher."],
+    buddyOwn:["Own workout logged. I like when you go your own way!","Smart move. I've counted it in for the next days."],
+    buddyRest:["Rest is part of the plan. I'm a pro at resting, trust me."],
     sickLabel:"Health today", sickNo:"Healthy", sickCold:"Cold (head only)", sickYes:"Sick / fever", sickHint:"Head only = runny nose, scratchy throat. Sick = fever, aching body, chest cough or stomach bug.", sickTagFull:"sick", sickTagCold:"cold", comebackTag:"Comeback {d}/{n} · −30%", comebackTagLight:"Comeback · −20%", sickTip:"Sick days are not lost days. Your body builds back when you are healthy, not when you push through a fever.", sickLightTip:"Above the neck only: light movement is ok if you feel ok. Anything below the neck or fever: full rest.", comebackTip:"Back after being sick. Loki keeps it easy for a few days, so you don't fall straight back into bed.",
     days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
   },
@@ -1042,7 +1149,7 @@ const T = {
     benchmarkText:"Community-Richtwerte, keine offiziellen HYROX-Standards. Open: Männer unter 70min solide, unter 60min wettkampfstark · Frauen unter 80min solide, unter 70min wettkampfstark.",
     weekTitle:"Diese Woche",
     fillAll:"Trage Schlaf, Hybrid Charge und Muskelkater ein, um die heutige Einheit zu sehen.",
-    locLabel:"Wo trainierst du heute?", locGym:"Studio", locHome:"Zuhause", locVacation:"Urlaub",
+    locLabel:"Wo trainierst du heute?", locGym:"Gym", locHome:"Zuhause", locVacation:"Urlaub",
     historyTitle:"Trainingstagebuch", historyEmpty:"Noch keine Einträge — trage oben deinen ersten Morgen-Check-in ein.",
     settingsTitle:"Dein Profil", raceDateLabel:"Renndatum (optional)", maxHrLabel:"Maximale Herzfrequenz (bpm)", bodyweightLabel:"Körpergewicht (kg)",
     fbEasy:"Zu leicht", fbRight:"Passend", fbHard:"Zu hart",
@@ -1094,17 +1201,17 @@ const T = {
       lead:"Ich bin Loki, dein Coach.",
       intro:"Heiko ist mein bester Kumpel, mein Herrchen und der Entwickler dieser App. Er lässt dich grüßen! Aber jetzt bin ich für dich da und werde auch dein bester Kumpel. Willkommen bei No Excuses! Ich schaue jeden Tag, wie es dir geht, und bringe dir die passende Einheit. So arbeiten wir zusammen:",
       items:[
-        ["today", "Heute", "Sag mir jeden Morgen, wie du geschlafen hast, wie viel Muskelkater du hast und wo du trainierst. Ich apportiere dir deine Einheit für den Tag. Tipp auf eine Übung und ich zeige dir, wie sie geht."],
+        ["today", "Heute", "Sag mir jeden Morgen, wie du geschlafen hast, wie viel Muskelkater du hast und wo du trainierst. Ich apportiere dir deine Einheit für den Tag. Tipp auf eine Übung und ich zeige dir, wie sie geht. An harten Tagen gibt es einen Fuel-Plan dazu: was du wann isst."],
         ["pau", "Pau!", "Fertig? Tipp auf Pau! Das ist hawaiianisch für geschafft. Dann sag mir, wie es war: zu leicht, passend oder zu hart. Ich passe deine nächste Einheit an. Noch Energie übrig? Eine Bonus-Einheit habe ich immer parat."],
         ["progress", "Holomua", "Dein Fortschritt. Stell an jeder HYROX-Station eine Bestzeit auf und bring alle 8 Strahlen deiner Sonne zum Leuchten. Auch deine Rennergebnisse findest du hier."],
         ["log", "Tagebuch", "Jede Einheit, die wir zusammen gemacht haben, dein Bereitschafts-Verlauf und deine Test-Tage."],
         ["library", "Übungen", "Alle meine Übungen mit kurzer Erklärung, dazu meine Notizen zu Kraft und Rennzeiten."],
-        ["profile", "Profil", "Dein Name, deine Ziele und dein Trainings-Setup. Mach hier ab und zu ein Backup, damit nichts verloren geht."]
+        ["profile", "Profil", "Dein Name, deine Ziele und dein Trainings-Setup: deine Studio-Kurstage und die Geräte, die du zu Hause hast. Mach hier ab und zu ein Backup, damit nichts verloren geht."]
       ],
       outro:"Eine Regel gilt zwischen uns: keine Ausreden. Nicht, um perfekt zu sein, sondern um dranzubleiben. Ruhetage zählen auch. Ich bin ein Hund, ich weiß, wie wichtig ein Nickerchen ist."},
     ownBtn:"Was anderes gemacht", ownTitle:"Eigenes Training", ownWhat:"Was hast du gemacht?", ownHow:"Wie hart war es?", ownLong:"Wie lange?", ownMinUnit:"Minuten", ownNoteLabel:"Notiz (optional)", ownNotePh:"z. B. Push-Tag, Bankdrücken 5×5", ownSave:"Training speichern",
     ownIntroToday:"Heute geplant: {s}. Sag Loki, was du stattdessen gemacht hast.", ownIntroDay:"{d}: Sag Loki, was du gemacht hast.",
-    ownKinds:{run:"Laufen", strength:"Kraft", upper:"Oberkörper", hyrox:"HYROX / Simulation", engine:"Kondition", mobility:"Mobility", sport:"Andere Sportart"},
+    ownKinds:{run:"Laufen", strength:"Kraft", upper:"Oberkörper", hyrox:"HYROX-Kurs / Simulation", engine:"Kondition", mobility:"Mobility", sport:"Andere Sportart"},
     ownEfforts:{easy:"Locker", medium:"Mittel", hard:"Hart"}, ownShort:"Eigen", ownTag:"eigen", ownDone:"Eigenes Training geschafft", ownInstead:"Statt: {s}", ownPrefix:"Eigenes Training: ",
     ownMoveQ:"Du hast die Einheit „{s}“ ausgelassen. Auf einen anderen Tag schieben oder diese Woche weglassen?", ownMoveTip:"Lokis Tipp: verschieben. ", ownMoveTo:"Auf {d} schieben (statt {t})", ownSkip:"Diese Woche weglassen", ownMoveWhy:{key:"Das ist deine wichtigste Ausdauer-Einheit der Woche.", other:"So bleibt deine Woche im Gleichgewicht."},
     ownLogDay:"+ Training für diesen Tag eintragen", ydK:"Gestern", ydQ:"Noch nicht eingetragen. Hast du trainiert?", pauPast:"Wie geplant gemacht", ydSkip:"Nein, Pause gemacht", wpUndo:"Rückgängig", ownShortBtn:"Was anderes", ownEdit:"Rückgängig", minShort:"Min.",
@@ -1120,7 +1227,41 @@ const T = {
     updatedDown:"Angepasst — die Einheit ist jetzt leichter und bleibt es beim nächsten Mal.",
     keptMsg:"Bleibt so — dieses Level passt.", limitMsg:"Diese Einheit ist schon am Limit.",
     exOpenLib:"In Bibliothek zeigen", exClose:"Schließen",
-    typeShort:{run:"Intervalle", strength:"Kraft", sim:"Simulation", easy:"Locker", upper:"Oberkörper", long:"Lang", rest:"Mobility", sick:"Krank", sickLight:"Erkältet", comeback:"Comeback"},
+    typeShort:{run:"Intervalle", strength:"Kraft", sim:"Simulation", easy:"Locker", upper:"Oberkörper", long:"Lang", rest:"Mobility", sick:"Krank", sickLight:"Erkältet", comeback:"Comeback", studio:"Studio"},
+    sqStudio:"Trainierst du in einem HYROX- oder CrossFit-Studio mit Kursen?", sqStudioHint:"Tippe deine festen Kurstage an. Loki plant den Rest der Woche drumherum.",
+    sqEquip:"Geräte zu Hause", sqEquipHint:"Wähle alles, was du hast. Nichts? Dann trainierst du zu Hause nur mit Körpergewicht.",
+    equip:{kb:"Kettlebell", db:"Kurzhanteln", bar:"Langhantel", pull:"Klimmzugstange", band:"Bänder", rope:"Springseil", row:"Rudergerät", ski:"SkiErg", bike:"Bike / Air Bike", tread:"Laufband", wb:"Wall Ball / Medizinball", bag:"Sandbag", box:"Box / Bank"},
+    studioTypes:{engine:"Ausdauer / Engine", strength:"Kraft / Strength", sim:"HYROX-Simulation", hybrid:"Hybrid / gemischt"},
+    studioShort:{engine:"Engine", strength:"Kraft", sim:"Simulation", hybrid:"Hybrid"},
+    sumStudio:"Studio: {d}", sumEquip:"Zuhause: {n} Geräte", sumEquipNone:"Zuhause: Körpergewicht",
+    studioFbQ:"Wie hart war der Kurs?", effEasy:"Locker", effMedium:"Mittel", effHard:"Hart", effMax:"Alles gegeben",
+    effWord:{easy:"locker", medium:"mittel", hard:"hart", max:"alles gegeben"},
+    studioDone:"Kurs geschafft", studioTag:"studio",
+    studioTired:"Heute müde: im Kurs eine Stufe leichter, 10–20 % weniger Gewicht, kontrolliertes Tempo. Das ist klug, nicht weich.",
+    studioFresh:"Heute frisch: ein guter Tag, um in der letzten Runde Gas zu geben.",
+    fuelKicker:"Lokis Fuel-Plan", fuelTitleHard:"Harte Einheit um {t}: iss dafür", fuelTimeLabel:"Training startet um",
+    fuelMeal:"Hauptmahlzeit vor dem Training", fuelMealTxt:"Ca. {c} g Kohlenhydrate + {p} g Protein, wenig Fett und Ballaststoffe. Zum Beispiel Reis oder Nudeln mit Hähnchen, Fisch oder Tofu.",
+    fuelEve:"Am Vorabend", fuelEveTxt:"Frühes Training: am Vorabend kohlenhydratreich essen (Reis, Nudeln, Kartoffeln).",
+    fuelSnack:"Kleiner Snack", fuelSnackTxt:"30–50 g schnelle Kohlenhydrate: Banane + 2 Reiswaffeln mit Honig oder Toast mit Marmelade.",
+    fuelEarlySnack:"Schneller Start", fuelEarlySnackTxt:"Banane oder Toast mit Honig und ein Glas Wasser. Klein reicht.",
+    fuelDrink:"Trinken", fuelDrinkTxt:"Nach und nach ca. {ml} ml Wasser bis zum Start. Heller Urin = gut.",
+    fuelCaf:"Koffein (optional)", fuelCafTxt:"Ca. {mg} mg (≈ 3 mg pro kg) 60 Min. vorher, z. B. 2 Espresso.",
+    fuelNoCaf:"Heute nach dem Mittag kein Koffein und kein Pre-Workout. Es kostet Schlaf, und Schlaf ist Erholung.",
+    fuelDuring:"Während", fuelDuringTxt:"0,4–0,8 l Wasser in kleinen Schlucken. Viel Schweiß: Elektrolyte dazu.", fuelDuringLong:" Länger als 60–75 Min.: 30–60 g Kohlenhydrate pro Stunde.",
+    fuelAfter:"Recovery-Essen", fuelAfterTxt:"Innerhalb von etwa einer Stunde: {p} g Protein + {c} g Kohlenhydrate + Gemüse. Zum Beispiel Lachs oder Eier mit Kartoffeln oder Reis.",
+    fuelBed:"Vor dem Schlafen", fuelBedTxt:"30–40 g langsames Protein, z. B. 250 g Magerquark mit Beeren.",
+    fuelNoteTxt:"Mengen für {kg} kg Körpergewicht{set}. Richtwerte für gesunde Sportler (ACSM 2016, ISSN), keine ärztliche Beratung.", fuelNoteSet:" (Gewicht im Profil eintragen)",
+    recapK:"Lokis Wochenrückblick", recapTitleThis:"Deine Woche bisher", recapTitleLast:"Letzte Woche",
+    recapPau:"Pau!", recapStudio:"Kurse", recapReady:"Ø bereit", recapSick:"Kranktage", recapOwn:"Eigenes",
+    recapGreat:"Was für eine Woche, {name}! Du warst immer wieder da. Ich bin stolz auf dich. Gut erholen, dann geht's weiter.",
+    recapGood:"Solide Woche, {name}. Nicht perfekt, aber stark. Dranbleiben schlägt Perfektion, jedes Mal.",
+    recapLow:"Eine ruhigere Woche, {name}. Das ist okay. Neue Woche, neue Chancen, und ich bin an deiner Seite.",
+    recapSickTxt:"Du warst krank, {name}. Gesund werden war das wichtigste Training. Erst locker zurück, dann geht's wieder los.",
+    recapThanks:"Mahalo, Loki!",
+    buddyPau:["Pau! Ich wedel gerade so doll mit dem Schwanz.","Pau! Das ist mein Mensch. High Paw!","Geschafft! Du hast dir einen langen Spaziergang und ein gutes Essen verdient.","Pau! Jede Einheit ist ein Stein in deinem HYROX-Haus.","So geht das. Keine Ausreden, nur Arbeit."],
+    buddyStudio:["Kurs geschafft! Ich hab dich bis vor die Tür gehört.","Pau! Studio erledigt. Jetzt: essen, trinken, schlafen.","Der Kurs war hart, und du warst härter."],
+    buddyOwn:["Eigenes Training eingetragen. Ich mag es, wenn du deinen Weg gehst!","Gute Entscheidung. Ich hab's für die nächsten Tage eingerechnet."],
+    buddyRest:["Pause gehört zum Plan. Im Ausruhen bin ich Profi, glaub mir."],
     sickLabel:"Gesundheit heute", sickNo:"Gesund", sickCold:"Erkältet (nur Kopf)", sickYes:"Krank / Fieber", sickHint:"Nur Kopf = Schnupfen, Halskratzen. Krank = Fieber, Gliederschmerzen, Husten in der Brust oder Magen-Darm.", sickTagFull:"krank", sickTagCold:"erkältet", comebackTag:"Comeback {d}/{n} · −30%", comebackTagLight:"Comeback · −20%", sickTip:"Kranke Tage sind keine verlorenen Tage. Dein Körper baut auf, wenn du gesund bist, nicht wenn du dich durchs Fieber quälst.", sickLightTip:"Nur oberhalb des Halses: leichte Bewegung ist ok, wenn du dich gut fühlst. Alles unterhalb des Halses oder Fieber: komplette Pause.", comebackTip:"Zurück nach der Krankheit. Loki hält es ein paar Tage locker, damit du nicht gleich wieder im Bett liegst.",
     days:["Mo","Di","Mi","Do","Fr","Sa","So"],
   }
@@ -1158,7 +1299,50 @@ const WEEK_PLANS = {
   5:["run","strength","rest","sim","upper","long","rest"],
   6:WEEK_TYPES
 };
-function weekTypes(){ return WEEK_PLANS[setupVal("days")] || WEEK_TYPES; }
+function studioSched(){ return (settings.studio && settings.studio.on && settings.studio.days) || {}; }
+function studioFor(date){ const s = studioSched()[(date.getDay() + 6) % 7]; return s ? {time: s.time || "18:00", type: s.type || "hybrid"} : null; }
+function equipList(){ return Array.isArray(settings.equip) ? settings.equip : null; }
+// With studio days: the classes are fixed, and Loki fills the other training days with what the classes don't cover,
+// keeping hard sessions away from the day after a class and the long run on the weekend.
+function studioWeek(sch){
+  const sdays = Object.keys(sch).map(Number).filter(i => i >= 0 && i < 7);
+  const out = Array(7).fill("rest");
+  sdays.forEach(i => out[i] = "studio");
+  const covered = new Set();
+  sdays.forEach(i => {
+    const t = sch[i].type;
+    if(t === "engine") covered.add("run");
+    if(t === "strength") covered.add("strength");
+    if(t === "sim" || t === "hybrid") covered.add("sim");
+    if(t === "hybrid") covered.add("upper");
+  });
+  let slots = Math.max(0, setupVal("days") - sdays.length);
+  const prio = ["long","strength","easy","run","upper","sim"].filter(t => !covered.has(t));
+  const hard = t => t === "studio" || ["long","strength","run","sim","upper"].includes(t);
+  for(const t of prio){
+    if(slots <= 0) break;
+    let best = -1, bestScore = -1e9;
+    for(let i = 0; i < 7; i++){
+      if(out[i] !== "rest") continue;
+      const prev = out[(i + 6) % 7], next = out[(i + 1) % 7];
+      let sc = 0;
+      if(hard(t) && hard(prev)) sc -= 3;
+      if(hard(t) && next === "studio") sc -= 1;
+      if(t === "long" && (i === 5 || i === 6)) sc += 2;
+      if(t === "easy" && prev === "studio") sc += 1;
+      sc -= i * 0.01;
+      if(sc > bestScore){ bestScore = sc; best = i; }
+    }
+    if(best < 0) break;
+    out[best] = t; slots--;
+  }
+  return out;
+}
+function weekTypes(){
+  const sch = studioSched();
+  if(Object.keys(sch).length) return studioWeek(sch);
+  return WEEK_PLANS[setupVal("days")] || WEEK_TYPES;
+}
 const LEVEL_OFFSET = {first:-2, regular:-1, competitive:0};
 function levelOffset(){ return LEVEL_OFFSET[setupVal("level")] || 0; }
 const BRAND_LABEL = {zepp:["Hybrid Charge","Charge"], garmin:["Body Battery","Battery"], whoop:["Recovery","Recovery"], oura:["Readiness","Readiness"]};
@@ -1432,6 +1616,27 @@ const EX = {
   db_walking_lunge:{cat:"strength", alias:"lunges walking lunge dumbbell",
     en:["Dumbbell walking lunges","Walking lunges holding a dumbbell in each hand — the closest home version of sandbag lunges."],
     de:["Ausfallschritte gehend (Kurzhanteln)","Ausfallschritte gehend mit einer Kurzhantel in jeder Hand — die beste Heimvariante der Sandbag Lunges."]},
+  db_goblet_squat:{cat:"strength", alias:"goblet squat dumbbell kniebeuge",
+    en:["Dumbbell goblet squat","Hold one dumbbell at your chest, sit deep between your heels, chest up — the easiest way to squat well."],
+    de:["Kurzhantel-Goblet-Squat","Eine Kurzhantel vor der Brust halten, tief zwischen die Fersen setzen, Brust hoch — die einfachste Art, gut zu beugen."]},
+  db_row:{cat:"strength", alias:"one arm row rudern dumbbell",
+    en:["Dumbbell row","One hand and knee on a bench, pull the dumbbell to your hip — back and grip for sled pull and rowing."],
+    de:["Kurzhantel-Rudern","Eine Hand und ein Knie auf der Bank, Hantel zur Hüfte ziehen — Rücken und Griff für Sled Pull und Rudern."]},
+  db_floor_press:{cat:"strength", alias:"bench press floor dumbbell drücken",
+    en:["Dumbbell floor press","Lie on the floor, press two dumbbells up, elbows touch the floor softly — shoulder-friendly pressing."],
+    de:["Kurzhantel-Floor-Press","Auf dem Boden liegen, zwei Kurzhanteln hochdrücken, Ellbogen berühren sanft den Boden — schulterfreundliches Drücken."]},
+  db_push_press:{cat:"strength", alias:"overhead press dumbbell schulterdrücken",
+    en:["Dumbbell push press","Small dip with the legs, then drive the dumbbells overhead — power from the legs, like a wall ball."],
+    de:["Kurzhantel-Push-Press","Kleiner Schwung aus den Beinen, dann Hanteln über Kopf drücken — Kraft aus den Beinen, wie beim Wall Ball."]},
+  band_row:{cat:"strength", alias:"resistance band row rudern band",
+    en:["Band row","Band around a post, pull the handles to your ribs, squeeze the shoulder blades — easy on joints, great for posture."],
+    de:["Band-Rudern","Band um einen Pfosten, Griffe zu den Rippen ziehen, Schulterblätter zusammen — gelenkschonend, gut für die Haltung."]},
+  band_pull_apart:{cat:"strength", alias:"band pull apart schulter",
+    en:["Band pull-apart","Hold a band in front at shoulder height, pull it apart until it touches your chest — healthy shoulders."],
+    de:["Band Pull-Apart","Band vor dem Körper auf Schulterhöhe halten und auseinanderziehen, bis es die Brust berührt — gesunde Schultern."]},
+  bike_erg:{cat:"station", alias:"air bike assault bike echo bike ergometer rad",
+    en:["Bike erg / air bike","Not a HYROX station, but a joint-friendly engine builder: push and pull with arms and legs."],
+    de:["Bike-Ergometer / Air Bike","Keine HYROX-Station, aber ein gelenkschonender Motor-Aufbau: Arme und Beine drücken und ziehen."]},
   suitcase_carry:{cat:"strength", alias:"carry one arm",
     en:["Suitcase carry","Carry a heavy weight in one hand only, staying tall — anti-side-bend core work and grip."],
     de:["Suitcase Carry","Schweres Gewicht nur in einer Hand tragen, aufrecht bleiben — Rumpf gegen seitliches Abkippen und Griffkraft."]},
@@ -1682,7 +1887,7 @@ const SESSIONS = {
     vacation:[{en:["Mobility flow", "Warm up: 10min easy walk or spin.\n{N} rounds, slow and controlled, breathe through your nose:\n• {r:8} × [[cat_cow]]\n• {r:10} × [[ankle_rock]], each side\n• {r:6} × [[hip_90_90]], each side\n• {r:5} × [[worlds_greatest_stretch]], each side\n• 45s [[hip_flexor_stretch]], each side\n• 60s [[deep_squat_hold]]\n• 60s [[childs_pose]]\nFinish: 5min [[foam_roll]] with a ball or water bottle on calves and feet.\nNo intensity today. You should feel looser, not tired."], de:["Mobility-Flow", "Aufwärmen: 10min lockeres Gehen oder Radeln.\n{N} Runden, langsam und kontrolliert, durch die Nase atmen:\n• {r:8} × [[cat_cow]]\n• {r:10} × [[ankle_rock]], je Seite\n• {r:6} × [[hip_90_90]], je Seite\n• {r:5} × [[worlds_greatest_stretch]], je Seite\n• 45s [[hip_flexor_stretch]], je Seite\n• 60s [[deep_squat_hold]]\n• 60s [[childs_pose]]\nZum Schluss: 5min [[foam_roll]] mit einem Ball oder einer Wasserflasche an Waden und Füßen.\nHeute keine Intensität. Du sollst dich lockerer fühlen, nicht müde."]}]
     }
 };
-const BONUS_MAP = {run:"prehab", strength:"core", sim:"flush", easy:"hips", upper:"core", long:"roll", rest:"walk"};
+const BONUS_MAP = {run:"prehab", strength:"core", sim:"flush", easy:"hips", upper:"core", long:"roll", rest:"walk", studio:"roll", comeback:"walk"};
 const BONUS = {
   prehab:{min:"15 min",
     en:["Prehab bonus","2 rounds, easy pace:\n• {r:10} × [[ankle_rock]], each side\n• {r:12} × [[glute_bridge]], each leg\n• {r:10} × [[adductor_rock]], each side\n• 30s [[dead_hang]], or 30s [[plank]] if there's no bar\nSmall work that keeps ankles, knees and hips happy after running."],
@@ -1740,10 +1945,85 @@ function comebackInfo(){
   }
   return null;
 }
-function getSession(type, loc){
+const EXTRA_HOME = {
+  strength:[
+    {en:["Dumbbell strength", R90_EN + "• {r:12} × [[db_goblet_squat]]\n• {r:10} × [[db_rdl]]\n• {r:10} × [[db_walking_lunge]], each leg\n• {r:10} × [[db_row]], each arm\n• 45s [[suitcase_carry]], each hand\nWarm up: 5min easy cardio + 10 [[bw_squat]]."],
+     de:["Kurzhantel-Kraft", R90_DE + "• {r:12} × [[db_goblet_squat]]\n• {r:10} × [[db_rdl]]\n• {r:10} × [[db_walking_lunge]], je Bein\n• {r:10} × [[db_row]], je Arm\n• 45s [[suitcase_carry]], je Hand\nAufwärmen: 5min lockeres Cardio + 10 [[bw_squat]]."]},
+    {en:["Barbell strength", R90_EN + "• {r:8} × [[back_squat]], moderate-heavy\n• {r:8} × [[romanian_deadlift]]\n• {r:10} × [[barbell_row]]\n• 20m [[walking_lunge]]\nWarm up: 5min easy cardio + 2 light sets of squats."],
+     de:["Langhantel-Kraft", R90_DE + "• {r:8} × [[back_squat]], mittel-schwer\n• {r:8} × [[romanian_deadlift]]\n• {r:10} × [[barbell_row]]\n• 20m [[walking_lunge]]\nAufwärmen: 5min lockeres Cardio + 2 leichte Sätze Kniebeugen."]},
+    {en:["Band & bodyweight strength", R90_EN + "• {r:20} × [[bw_squat]]\n• {r:15} × [[band_row]]\n• {r:10} × [[bulgarian_split_squat]], each leg\n• {r:15} × [[glute_bridge]]\n• {r:15} × [[band_pull_apart]]\nWarm up: 5min easy cardio."],
+     de:["Band- & Körpergewicht-Kraft", R90_DE + "• {r:20} × [[bw_squat]]\n• {r:15} × [[band_row]]\n• {r:10} × [[bulgarian_split_squat]], je Bein\n• {r:15} × [[glute_bridge]]\n• {r:15} × [[band_pull_apart]]\nAufwärmen: 5min lockeres Cardio."]}
+  ],
+  sim:[
+    {en:["Hyrox simulation (rower)", R120_EN + "• 500m [[row]], race pace\n• 20 × [[walking_lunge]]\n• 2min [[indoor_run]] or 400m run\n• {r:12} × [[burpee]]\nRace-pace effort throughout."],
+     de:["Hyrox-Simulation (Rudergerät)", R120_DE + "• 500m [[row]], Wettkampftempo\n• 20 × [[walking_lunge]]\n• 2min [[indoor_run]] oder 400m laufen\n• {r:12} × [[burpee]]\nDurchgehend Wettkampftempo."]},
+    {en:["Hyrox simulation (SkiErg)", R120_EN + "• 500m [[skierg]], race pace\n• {r:20} × [[squat_jump]]\n• 2min [[indoor_run]] or 400m run\n• 20m [[burpee_broad_jump]]\nRace-pace effort throughout."],
+     de:["Hyrox-Simulation (SkiErg)", R120_DE + "• 500m [[skierg]], Wettkampftempo\n• {r:20} × [[squat_jump]]\n• 2min [[indoor_run]] oder 400m laufen\n• 20m [[burpee_broad_jump]]\nDurchgehend Wettkampftempo."]},
+    {en:["Hyrox simulation (bike)", R120_EN + "• 2min [[bike_erg]], hard\n• 20 × [[walking_lunge]]\n• 2min [[indoor_run]] or 400m run\n• {r:12} × [[burpee]]\nRace-pace effort throughout."],
+     de:["Hyrox-Simulation (Bike)", R120_DE + "• 2min [[bike_erg]], hart\n• 20 × [[walking_lunge]]\n• 2min [[indoor_run]] oder 400m laufen\n• {r:12} × [[burpee]]\nDurchgehend Wettkampftempo."]},
+    {en:["Hyrox simulation (wall ball)", R120_EN + "• 400m [[compromised_run]] or 2min [[indoor_run]]\n• {r:25} × [[wall_ball]] ({wb})\n• 400m [[compromised_run]] or 2min [[indoor_run]]\n• {r:12} × [[burpee]]\nRace-pace effort throughout."],
+     de:["Hyrox-Simulation (Wall Ball)", R120_DE + "• 400m [[compromised_run]] oder 2min [[indoor_run]]\n• {r:25} × [[wall_ball]] ({wb})\n• 400m [[compromised_run]] oder 2min [[indoor_run]]\n• {r:12} × [[burpee]]\nDurchgehend Wettkampftempo."]}
+  ],
+  upper:[
+    {en:["Upper-focus (dumbbells)", R90_EN + "• {r:10} × [[db_floor_press]]\n• {r:10} × [[db_row]], each arm\n• {r:10} × [[db_push_press]]\n• {r:15} × [[push_up]]\nUnbroken sets before speed."],
+     de:["Oberkörper (Kurzhanteln)", R90_DE + "• {r:10} × [[db_floor_press]]\n• {r:10} × [[db_row]], je Arm\n• {r:10} × [[db_push_press]]\n• {r:15} × [[push_up]]\nErst saubere Sätze ohne Absetzen, dann Tempo."]},
+    {en:["Upper-focus (pull-up bar)", R90_EN + "• {r:6} × [[pull_up]], band-assisted if needed\n• {r:15} × [[push_up]]\n• 20s [[dead_hang]]\n• {r:10} × [[burpee]]\nUnbroken sets before speed."],
+     de:["Oberkörper (Klimmzugstange)", R90_DE + "• {r:6} × [[pull_up]], bei Bedarf mit Band\n• {r:15} × [[push_up]]\n• 20s [[dead_hang]]\n• {r:10} × [[burpee]]\nErst saubere Sätze ohne Absetzen, dann Tempo."]},
+    {en:["Upper-focus (rower)", R90_EN + "• 250m [[row]]\n• {r:15} × [[push_up]]\n• {r:12} × [[plank_shoulder_tap]], each side\n• {r:10} × [[burpee]]\nUnbroken sets before speed."],
+     de:["Oberkörper (Rudergerät)", R90_DE + "• 250m [[row]]\n• {r:15} × [[push_up]]\n• {r:12} × [[plank_shoulder_tap]], je Seite\n• {r:10} × [[burpee]]\nErst saubere Sätze ohne Absetzen, dann Tempo."]},
+    {en:["Upper-focus (bands)", R90_EN + "• {r:15} × [[band_row]]\n• {r:15} × [[push_up]]\n• {r:15} × [[band_pull_apart]]\n• 30s [[plank]]\nUnbroken sets before speed."],
+     de:["Oberkörper (Bänder)", R90_DE + "• {r:15} × [[band_row]]\n• {r:15} × [[push_up]]\n• {r:15} × [[band_pull_apart]]\n• 30s [[plank]]\nErst saubere Sätze ohne Absetzen, dann Tempo."]}
+  ]
+};
+// What a home session needs, read from its exercises. Farmers / suitcase carries work with kettlebells or dumbbells.
+const EQ_MAP = [[/^kb_/,"kb"],[/^db_/,"db"],[/^band_/,"band"],[/^(back_squat|romanian_deadlift|barbell_row)$/,"bar"],[/^(pull_up|dead_hang)$/,"pull"],[/^row$/,"row"],[/^skierg$/,"ski"],[/^bike_erg$/,"bike"],[/^wall_ball$/,"wb"],[/^sandbag_lunge$/,"bag"],[/^(sled_push|sled_pull)$/,"sled"]];
+function sessNeeds(v){
+  const ids = [...(v.en[1] || "").matchAll(/\[\[(\w+)\]\]/g)].map(m => m[1]);
+  const req = new Set(); let weights = false;
+  ids.forEach(id => {
+    if(id === "farmers_carry" || id === "suitcase_carry"){ weights = true; return; }
+    for(const [re, k] of EQ_MAP) if(re.test(id)) req.add(k);
+  });
+  return {req:[...req], weights};
+}
+function fitsEquip(v, eq){
+  const n = sessNeeds(v);
+  if(!n.req.every(k => eq.includes(k))) return false;
+  if(n.weights && !eq.includes("kb") && !eq.includes("db")) return false;
+  return true;
+}
+// Studio class card: what the class is, when, and what to focus on.
+const STUDIO_FOCUS = {
+  engine:{en:"• First rounds at about 80%, keep something for the end\n• Hard parts at HR 85–90% max, long breath out between efforts\n• Run tall with short, quick steps; on the erg legs first, then pull\n• Last round: everything you have left",
+          de:"• Erste Runden bei etwa 80 %, heb dir etwas fürs Ende auf\n• Harte Teile bei Puls 85–90 % HFmax, zwischen den Belastungen lang ausatmen\n• Aufrecht laufen, kurze schnelle Schritte; am Erg erst Beine, dann ziehen\n• Letzte Runde: alles, was noch da ist"},
+  strength:{en:"• Technique before weight: chest up, brace before every rep\n• Sled: low body angle, short powerful steps\n• Lunges: knee in a controlled line over the foot\n• Rest fully between heavy sets",
+          de:"• Technik vor Gewicht: Brust hoch, vor jeder Wiederholung Rumpf anspannen\n• Sled: tiefer Oberkörper, kurze kraftvolle Schritte\n• Lunges: Knie kontrolliert in einer Linie über dem Fuß\n• Zwischen schweren Sätzen voll erholen"},
+  sim:{en:"• Race pace, not max pace: the first 200m of each run calm\n• Practise transitions: walk in, breathe, start the station straight away\n• Wall balls in fixed sets (e.g. 10-10-5) instead of to failure\n• Note your times: it's a rehearsal for race day",
+          de:"• Wettkampftempo, nicht Maximaltempo: die ersten 200m jedes Laufs ruhig\n• Übergänge üben: reingehen, atmen, Station sofort starten\n• Wall Balls in festen Sätzen (z. B. 10-10-5) statt bis zum Versagen\n• Zeiten notieren: das ist die Generalprobe für den Renntag"},
+  hybrid:{en:"• Strength parts: clean reps, no ego weight\n• Engine parts: steady pace, finish strong\n• Drink between blocks\n• If a move hurts your knee or shoulder, ask the coach for an alternative",
+          de:"• Kraftteile: saubere Wiederholungen, kein Ego-Gewicht\n• Ausdauerteile: gleichmäßiges Tempo, stark ins Ziel\n• Zwischen den Blöcken trinken\n• Tut eine Übung am Knie oder an der Schulter weh: frag den Coach nach einer Alternative"}
+};
+function studioSession(date){
+  const sc = studioFor(date) || {time:"18:00", type:"hybrid"};
+  const mk = L => {
+    const name = (L === "de" ? "Studio-Kurs: " : "Studio class: ") + T[L].studioShort[sc.type];
+    const intro = L === "de" ? `Dein HYROX-Kurs um ${sc.time}. Darauf achtest du heute:\n` : `Your HYROX class at ${sc.time}. Focus for today:\n`;
+    return [name, intro + STUDIO_FOCUS[sc.type][L]];
+  };
+  return {en:mk("en"), de:mk("de")};
+}
+function getSession(type, loc, date){
   if(SICK_SESSIONS[type]) return SICK_SESSIONS[type];
+  if(type === "studio") return studioSession(date || new Date());
+  const wk = weekNumber(date || new Date());
+  const eq = equipList();
+  if(loc === "home" && eq){
+    const own = (SESSIONS[type].home || []).concat(EXTRA_HOME[type] || []).filter(v => fitsEquip(v, eq));
+    const list = own.length ? own : (SESSIONS[type].vacation || SESSIONS[type].home);
+    return list[wk % list.length];
+  }
   const list = SESSIONS[type][loc] || SESSIONS[type].gym;
-  return list[weekNumber(new Date()) % list.length];
+  return list[wk % list.length];
 }
 
 /* ---------- Levels: the feedback loop ---------- */
@@ -1833,6 +2113,11 @@ function renderToday(){
   cbTag.textContent = cb ? (cb.full ? T[lang].comebackTag.replace("{d}", cb.day).replace("{n}", cb.len) : T[lang].comebackTagLight) : "";
   if(planKey === "comeback") cbTag.textContent = cbTag.textContent.replace(" · −30%", "");
   renderTip(planKey, readiness);
+  if(planKey === "studio"){
+    const zz = zoneOf(readiness);
+    const extra = zz === "tired" ? T[lang].studioTired : zz === "fresh" ? T[lang].studioFresh : "";
+    if(extra) document.getElementById("todayDetail").innerHTML += "<br><br>" + esc(extra);
+  }
   if(isSickKey(planKey) || cb){
     const tipTxt = planKey === "sick" ? T[lang].sickTip : planKey === "sickLight" ? T[lang].sickLightTip : T[lang].comebackTip;
     document.getElementById("tipText").innerHTML = PAW_SVG + `<span>${esc(tipTxt)}</span>`;
@@ -1874,7 +2159,141 @@ function renderToday(){
   renderBonus();
   renderMotto();
   renderSickState(planKey);
+  renderStudioState(planKey);
+  renderFuel(planKey);
 }
+// Studio day: the class is fixed (no swap). After Pau! Loki asks how hard the class was.
+function renderStudioState(planKey){
+  const box = document.getElementById("studioFb");
+  const e = todayEntry() || {};
+  const isStudio = planKey === "studio" && !e.own;
+  if(planKey === "studio") document.getElementById("swapBtn").hidden = true;
+  box.hidden = !(isStudio && e.done);
+  document.querySelectorAll("#studioFbRow button").forEach(b => b.setAttribute("aria-pressed", String(!!(e.studio && e.studio.effort === b.dataset.eff))));
+  if(isStudio && e.done){
+    document.querySelector("#doneBanner .done-text").textContent = T[lang].studioDone;
+    const sc = (e.studio && e.studio.type) || (studioFor(new Date()) || {}).type;
+    document.getElementById("doneSub").textContent = T[lang].studioShort[sc] + (e.studio && e.studio.effort ? " · " + T[lang].effWord[e.studio.effort] : "");
+    document.getElementById("doneStars").textContent = "";
+  }
+}
+document.getElementById("studioFbRow").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-eff]"); if(!b) return;
+  try{
+    const log = readLog(), k = dayKey();
+    if(!log[k]) return;
+    const sc = studioFor(new Date()) || {type:"hybrid"};
+    log[k].studio = {type: sc.type, effort: b.dataset.eff};
+    localStorage.setItem("hx_log", JSON.stringify(log));
+  }catch(err){}
+  renderStudioState(lastPlanKey); renderHistory();
+});
+
+/* ---------- Loki's fuel plan for hard days ---------- */
+const FUEL_KEYS = ["studio","sim","run","strength","long","upper"];
+let fuelOpen = false;
+function hm(mins){ mins = (mins + 1440) % 1440; return String(Math.floor(mins / 60)).padStart(2,"0") + ":" + String(mins % 60).padStart(2,"0"); }
+function fuelTimeFor(planKey){
+  if(planKey === "studio"){ const sc = studioFor(new Date()); if(sc) return sc.time; }
+  return settings.trainTime || "18:00";
+}
+function renderFuel(planKey){
+  const card = document.getElementById("fuelCard");
+  if(!FUEL_KEYS.includes(planKey)){ card.hidden = true; return; }
+  card.hidden = false;
+  const t = T[lang], time = fuelTimeFor(planKey);
+  const [hh, mm] = time.split(":").map(Number), start = hh * 60 + (mm || 0);
+  const bw = settings.bodyweight || 80;
+  const r5 = x => Math.round(x / 5) * 5;
+  document.getElementById("fuelTitle").textContent = t.fuelTitleHard.replace("{t}", time);
+  document.getElementById("fuelTime").value = time;
+  const rows = [];
+  const row = (tt, what, txt, key, at) => rows.push({at: at != null ? at : 0, html:`<div class="fuel-row${key ? " key" : ""}"><div class="t">${esc(tt)}</div><div class="w"><b>${esc(what)}</b><small>${esc(txt)}</small></div></div>`});
+  const at = m => ({tt: hm(m), m});
+  const early = start < 10 * 60 + 30;
+  if(early){
+    row(t.fuelEve, t.fuelMeal, t.fuelEveTxt, false, -9999);
+    row(hm(start - 45), t.fuelEarlySnack, t.fuelEarlySnackTxt, true, start - 45);
+  } else {
+    row(hm(start - 210), t.fuelMeal, t.fuelMealTxt.replace("{c}", r5(bw * 1.5)).replace("{p}", r5(bw * 0.4)), true, start - 210);
+    row(hm(start - 180), t.fuelDrink, t.fuelDrinkTxt.replace("{ml}", Math.round(bw * 6 / 50) * 50), false, start - 180);
+    row(hm(start - 75), t.fuelSnack, t.fuelSnackTxt, true, start - 75);
+  }
+  if(start <= 13 * 60) row(hm(start - 60), t.fuelCaf, t.fuelCafTxt.replace("{mg}", Math.round(bw * 3 / 10) * 10), false, start - 60);
+  const long = planKey === "long";
+  row(hm(start), t.fuelDuring, t.fuelDuringTxt + (long ? t.fuelDuringLong : ""), false, start);
+  row(hm(start + (long ? 90 : 75)), t.fuelAfter, t.fuelAfterTxt.replace("{p}", r5(bw * 0.4)).replace("{c}", r5(bw * 1)), true, start + (long ? 90 : 75));
+  if(start >= 15 * 60) row("☾", t.fuelBed, t.fuelBedTxt, false, 9999);
+  rows.sort((a, b) => a.at - b.at);
+  document.getElementById("fuelRows").innerHTML = rows.map(r => r.html).join("") + (start > 13 * 60 ? `<div class="fuel-row"><div class="t">☕︎</div><div class="w"><small>${esc(t.fuelNoCaf)}</small></div></div>` : "");
+  document.getElementById("fuelNote").textContent = t.fuelNoteTxt.replace("{kg}", Math.round(bw)).replace("{set}", settings.bodyweight ? "" : t.fuelNoteSet);
+  document.getElementById("fuelBody").hidden = !fuelOpen;
+  document.getElementById("fuelChev").textContent = fuelOpen ? "▴" : "▾";
+  document.getElementById("fuelToggle").setAttribute("aria-expanded", String(fuelOpen));
+  document.getElementById("fuelTime").disabled = planKey === "studio";
+}
+document.getElementById("fuelToggle").addEventListener("click", () => { fuelOpen = !fuelOpen; renderFuel(lastPlanKey); });
+document.getElementById("fuelTime").addEventListener("change", e => {
+  if(!/^\d{2}:\d{2}$/.test(e.target.value)) return;
+  settings.trainTime = e.target.value; saveSettings(); renderFuel(lastPlanKey);
+});
+
+/* ---------- Loki the buddy: a few words after each Pau!, and a week review ---------- */
+let toastTimer = null;
+function buddySay(kind){
+  const lines = T[lang]["buddy" + kind] || T[lang].buddyPau;
+  const line = lines[Math.floor(Math.random() * lines.length)];
+  const el = document.getElementById("lokiToast");
+  el.innerHTML = PAW_SVG + `<span>${esc(line)}</span>`;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 4200);
+}
+function recapData(lastWeek){
+  const log = readLog(), mon = getMonday();
+  if(lastWeek) mon.setDate(mon.getDate() - 7);
+  let planned = 0, done = 0, studio = 0, own = 0, sick = 0, rs = [];
+  for(let i = 0; i < 7; i++){
+    const d = new Date(mon); d.setDate(mon.getDate() + i);
+    if(!lastWeek && d > new Date()) break;
+    const e = log[dayKey(d)];
+    if(e && e.sick){ sick++; continue; }
+    const ty = e && e.planKey ? e.planKey : plannedType(d);
+    if(!["rest","lowReadiness","sick","sickLight"].includes(ty)) planned++;
+    if(e && e.done){ done++; if(ty === "studio" && !e.own) studio++; if(e.own) own++; }
+    if(e && typeof e.readiness === "number") rs.push(e.readiness);
+  }
+  const avg = rs.length ? Math.round(rs.reduce((a, b) => a + b, 0) / rs.length) : null;
+  return {planned, done, studio, own, sick, avg};
+}
+function renderRecap(){
+  const card = document.getElementById("recapCard");
+  const wd = (new Date().getDay() + 6) % 7; // 0 = Monday
+  if(wd !== 6 && wd !== 0){ card.hidden = true; return; }
+  const lastWeek = wd === 0;
+  const m = getMonday(); if(lastWeek) m.setDate(m.getDate() - 7);
+  const key = dayKey(m);
+  let seen = null; try{ seen = localStorage.getItem("hx_recap_seen"); }catch(e){}
+  const r = recapData(lastWeek);
+  if(seen === key || (!r.done && !r.sick)){ card.hidden = true; return; }
+  const t = T[lang], ratio = r.planned ? r.done / r.planned : 0;
+  const say = (r.sick >= 2 ? t.recapSickTxt : ratio >= 0.8 ? t.recapGreat : ratio >= 0.5 ? t.recapGood : t.recapLow).replace("{name}", coachName() || "Buddy");
+  const cells = [[`${r.done}/${r.planned}`, t.recapPau], [r.avg === null ? "–" : r.avg, t.recapReady]];
+  if(r.studio) cells.splice(1, 0, [r.studio, t.recapStudio]);
+  else if(r.own) cells.splice(1, 0, [r.own, t.recapOwn]);
+  if(r.sick) cells.push([r.sick, t.recapSick]);
+  card.innerHTML = `<div class="recap-k">${esc(t.recapK)}</div><div class="recap-title">${esc(lastWeek ? t.recapTitleLast : t.recapTitleThis)}</div>` +
+    `<div class="recap-grid">${cells.slice(0, 3).map(c => `<div><b>${esc(String(c[0]))}</b><span>${esc(c[1])}</span></div>`).join("")}</div>` +
+    `<p class="recap-say">${PAW_SVG}<span>${esc(say)}</span></p>` +
+    `<button type="button" class="link-btn" data-recap="${key}">${esc(t.recapThanks)}</button>`;
+  card.hidden = false;
+}
+document.getElementById("recapCard").addEventListener("click", e => {
+  const b = e.target.closest("[data-recap]"); if(!b) return;
+  try{ localStorage.setItem("hx_recap_seen", b.dataset.recap); }catch(err){}
+  renderRecap();
+});
+
 // Sick day: no Pau!, no swap, no feedback. Cold day: Pau! for the easy walk is fine, but no swapping into hard work.
 function renderSickState(planKey){
   const e = todayEntry() || {};
@@ -1990,8 +2409,28 @@ document.getElementById("editCheckinBtn").addEventListener("click", ()=> renderC
 
 /* ---------- Setup sheet ---------- */
 let draft = null;
+let draftStudio = {}, draftEquip = [];
+const EQUIP_KEYS = ["kb","db","bar","pull","band","row","ski","bike","wb"];
+const STUDIO_KEYS = ["engine","strength","sim","hybrid"];
+function renderStudioSetup(){
+  const t = T[lang];
+  document.getElementById("studioRow").hidden = draft.studio !== "yes";
+  document.getElementById("studioDayChips").innerHTML = [0,1,2,3,4,5,6].map(i => {
+    const on = !!draftStudio[i];
+    return `<button type="button" data-sday="${i}" class="${on ? "active" : ""}" aria-pressed="${on}">${esc(weekdayName(dayDate(i), false))}</button>`;
+  }).join("");
+  document.getElementById("studioDayList").innerHTML = Object.keys(draftStudio).map(Number).sort((a, b) => a - b).map(i => {
+    const d = draftStudio[i];
+    return `<div class="studio-row"><span class="sd">${esc(weekdayName(dayDate(i), false))}</span><input type="time" data-stime="${i}" value="${esc(d.time)}" aria-label="${esc(weekdayName(dayDate(i), true))}"><select data-stype="${i}">${STUDIO_KEYS.map(k => `<option value="${k}"${k === d.type ? " selected" : ""}>${esc(t.studioShort[k])}</option>`).join("")}</select></div>`;
+  }).join("");
+  document.getElementById("equipChips").innerHTML = EQUIP_KEYS.map(k => {
+    const on = draftEquip.includes(k);
+    return `<button type="button" data-equip="${k}" class="${on ? "active" : ""}" aria-pressed="${on}">${esc(t.equip[k])}</button>`;
+  }).join("");
+}
 function renderSetupSheet(){
-  document.querySelectorAll("#setup .chips").forEach(row => {
+  renderStudioSetup();
+  document.querySelectorAll("#setup .chips[data-set]").forEach(row => {
     const k = row.dataset.set;
     row.querySelectorAll("button").forEach(b => {
       const on = draft[k] != null && String(draft[k]) === b.dataset.v;
@@ -2009,6 +2448,9 @@ function renderSetupSheet(){
 }
 function openSetup(){
   draft = Object.assign({tracker:null, brand:null, days:null, level:null, goal:null, division:null}, settings.setup || {});
+  draft.studio = settings.studio ? (settings.studio.on ? "yes" : "no") : null;
+  draftStudio = JSON.parse(JSON.stringify((settings.studio && settings.studio.days) || {}));
+  draftEquip = (equipList() || []).slice();
   document.getElementById("setupName").value = coachName();
   document.getElementById("setupRaceDate").value = settings.raceDate || "";
   document.getElementById("setupCancel").hidden = !settings.setup;
@@ -2022,18 +2464,29 @@ function closeSetup(){
   document.body.style.overflow = "";
 }
 document.getElementById("setup").addEventListener("click", e => {
-  const b = e.target.closest(".chips button"); if(!b) return;
+  const sd = e.target.closest("[data-sday]");
+  if(sd){ const i = parseInt(sd.dataset.sday, 10); if(draftStudio[i]) delete draftStudio[i]; else draftStudio[i] = {time:"18:00", type:"hybrid"}; renderStudioSetup(); return; }
+  const eqb = e.target.closest("[data-equip]");
+  if(eqb){ const k = eqb.dataset.equip; draftEquip = draftEquip.includes(k) ? draftEquip.filter(x => x !== k) : draftEquip.concat(k); renderStudioSetup(); return; }
+  const b = e.target.closest(".chips[data-set] button"); if(!b) return;
   const k = b.closest(".chips").dataset.set;
   let v = b.dataset.v;
   if(k === "days") v = parseInt(v, 10);
   draft[k] = (k === "division" && draft[k] === v) ? null : v;
   renderSetupSheet();
 });
+document.getElementById("setup").addEventListener("change", e => {
+  const ti = e.target.closest("[data-stime]"), ty = e.target.closest("[data-stype]");
+  if(ti && draftStudio[ti.dataset.stime] && /^\d{2}:\d{2}$/.test(ti.value)) draftStudio[ti.dataset.stime].time = ti.value;
+  if(ty && draftStudio[ty.dataset.stype]) draftStudio[ty.dataset.stype].type = ty.value;
+});
 document.getElementById("setupCancel").addEventListener("click", closeSetup);
 document.getElementById("setupSave").addEventListener("click", () => {
   settings.setup = {tracker:draft.tracker, brand:draft.tracker === "watch" ? draft.brand : null, days:draft.days, level:draft.level, goal:draft.goal, division:draft.division};
   settings.name = document.getElementById("setupName").value.trim();
   if(draft.goal === "race") settings.raceDate = document.getElementById("setupRaceDate").value || null;
+  if(draft.studio) settings.studio = {on: draft.studio === "yes" && Object.keys(draftStudio).length > 0, days: draftStudio};
+  settings.equip = draftEquip.slice();
   saveSettings();
   closeSetup();
   document.getElementById("nameInput").value = settings.name;
@@ -2054,6 +2507,10 @@ function renderSetupSummary(){
   s.push(setupVal("goal") === "fit" ? t.goalFit : t.goalRace);
   const d = setupVal("division");
   if(d) s.push(t["prRef" + d.charAt(0).toUpperCase() + d.slice(1)]);
+  const sch = studioSched(), sds = Object.keys(sch).map(Number).sort((a, b) => a - b);
+  if(sds.length) s.push(t.sumStudio.replace("{d}", sds.map(i => weekdayName(dayDate(i), false)).join(", ")));
+  const eq = equipList();
+  if(eq) s.push(eq.length ? t.sumEquip.replace("{n}", eq.length) : t.sumEquipNone);
   document.getElementById("setupSummary").textContent = s.join(" · ");
   document.getElementById("raceDateField").hidden = setupVal("goal") === "fit";
 }
@@ -2117,7 +2574,8 @@ const MOTTO = {
     todayFiery:["E ikaika!","Be strong today.","Your session is ready. Give it everything, {name}."],
     todayCalm:["Mālama kou kino","Take care of your body.","Easy does it today. Listen to how you feel, {name}."],
     todayRest:["Hoʻomaha","Time to recover.","Mobility day: move slow, breathe deep, {name}."],
-    todaySick:["Hoʻōla","Get well soon.","Rest is training today, {name}. I'll keep your spot warm."]
+    todaySick:["Hoʻōla","Get well soon.","Rest is training today, {name}. I'll keep your spot warm."],
+    todayStudio:["Hoʻoikaika","Studio day!","Class at {time}. I'll wait by the door, {name}."]
   },
   de:{
     progressNone:["E hoʻāʻo!","Probier's einfach.","Trag deine erste Bestzeit ein und deine Sonne beginnt zu leuchten."],
@@ -2136,7 +2594,8 @@ const MOTTO = {
     todayFiery:["E ikaika!","Sei stark heute.","Deine Einheit wartet. Gib alles, {name}."],
     todayCalm:["Mālama kou kino","Pass auf deinen Körper auf.","Heute locker. Hör auf dein Gefühl, {name}."],
     todayRest:["Hoʻomaha","Zeit zur Erholung.","Mobility-Tag: langsam bewegen, tief atmen, {name}."],
-    todaySick:["Hoʻōla","Gute Besserung.","Heute ist Ausruhen dein Training, {name}. Ich halte dir den Platz warm."]
+    todaySick:["Hoʻōla","Gute Besserung.","Heute ist Ausruhen dein Training, {name}. Ich halte dir den Platz warm."],
+    todayStudio:["Hoʻoikaika","Studio-Tag!","Kurs um {time}. Ich warte an der Tür, {name}."]
   }
 };
 function coachName(){ return (settings.name || "").trim(); }
@@ -2192,6 +2651,7 @@ function mottoFor(tab){
   if(!e) return null;
   if(e.done) return fillMotto(M.todayDone, {});
   if(e.sick) return fillMotto(M.todaySick, {});
+  if(e.planKey === "studio" && !e.done){ const sc = studioFor(new Date()); if(sc) return fillMotto(M.todayStudio, {time: sc.time}); }
   if(e.planKey === "rest") return fillMotto(M.todayRest, {});
   return fillMotto(mood === "fiery" ? M.todayFiery : M.todayCalm, {});
 }
@@ -2358,7 +2818,7 @@ function swapOptions(){
   const y = new Date(); y.setDate(y.getDate() - 1);
   let yesterday = shownType(y);
   if(yesterday === "lowReadiness") yesterday = "rest";
-  const legsTired = ["long","sim","run"].includes(yesterday);
+  const legsTired = ["long","sim","run","studio"].includes(yesterday);
   const yLabel = (t.typeShort[yesterday] || yesterday);
   const yText = lang === "de" ? yLabel : yLabel.toLowerCase();
   const log = readLog(), done = new Set();
@@ -2369,7 +2829,7 @@ function swapOptions(){
   for(let i = 0; i < today; i++) idxs.push(i);
   idxs.forEach(i => {
     const ty = plannedType(dayDate(i));
-    if(ty === current || picked[ty]) return;
+    if(ty === current || picked[ty] || ty === "studio") return;
     let note = null;
     if(readiness < 40 && HARD_TYPES.includes(ty)) note = t.swapNoteLow;
     else if(legsTired && ["run","sim","long"].includes(ty)) note = t.swapNoteLegs.replace("{y}", yText);
@@ -2394,7 +2854,7 @@ function openSwap(){
   swapState = s;
   document.getElementById("swapTip").innerHTML = `<span class="pb">${PAW_SVG}</span><div><b>${esc(s.tip ? t.swapTipPrefix + t.typeShort[s.tip] : t.lokiSays)}</b><span class="why">${esc(s.reason)}</span></div>`;
   document.getElementById("swapList").innerHTML = s.options.map((o, n) => {
-    const sess = getSession(o.type, trainLoc)[lang];
+    const sess = getSession(o.type, trainLoc, dayDate(o.day))[lang];
     const day = weekdayName(dayDate(o.day), false);
     const when = (o.future ? t.swapPlanned : t.swapWas).replace("{d}", day);
     return `<button type="button" class="swap-opt${o.type === s.tip ? " tip" : ""}${o.note ? " dim" : ""}" data-n="${n}">
@@ -2477,7 +2937,7 @@ let weekSel = null, weekExpanded = false;
 function renderWeekPreview(){
   const t = T[lang], today = todayIndex(), i = weekSel === null ? today : weekSel;
   const d = dayDate(i), ty = shownType(d), low = ty === "lowReadiness";
-  const sess = (low ? LOW_READINESS : getSession(ty, trainLoc))[lang];
+  const sess = (low ? LOW_READINESS : getSession(ty, trainLoc, d))[lang];
   const e = readLog()[dayKey(d)];
   const isToday = i === today;
   const scal = !!PLAN_BASE[ty];
@@ -2541,6 +3001,7 @@ function markPlannedDone(i){
   }catch(err){}
   renderHistory(); renderWeek();
   celebrate();
+  buddySay("Pau");
 }
 function undoPlannedDone(i){
   const k = dayKey(dayDate(i));
@@ -2563,7 +3024,7 @@ function renderYesterday(){
   const e = readLog()[k], ty = shownType(d);
   let skipped = null; try{ skipped = localStorage.getItem("hx_yd_skip"); }catch(err){}
   if((e && (e.done || e.sick)) || ty === "rest" || ty === "lowReadiness" || isSickKey(ty) || skipped === k){ card.hidden = true; card.innerHTML = ""; return; }
-  const sess = getSession(ty, trainLoc)[lang];
+  const sess = getSession(ty, trainLoc, d)[lang];
   card.innerHTML = `<div class="yd-k">${esc(t.ydK)} · ${esc(t.typeShort[ty] || ty)}</div><div class="yd-title">${esc(sess[0])}</div><p class="yd-q">${esc(t.ydQ)}</p>` +
     pastActions(i) + `<button type="button" class="link-btn dim yd-skip" data-ydskip="${k}">${esc(t.ydSkip)}</button>`;
   card.hidden = false;
@@ -2658,7 +3119,7 @@ function saveOwn(){
     localStorage.setItem("hx_log", JSON.stringify(log));
   }catch(err){}
   // Today: ask what happens to the planned session (only if it was a real training and days are left this week).
-  const plannedReal = s.planned && !["rest","lowReadiness","sick","sickLight","comeback"].includes(s.planned) && s.planned !== ownPlanType(own);
+  const plannedReal = s.planned && !["rest","lowReadiness","sick","sickLight","comeback","studio"].includes(s.planned) && s.planned !== ownPlanType(own);
   const future = [];
   for(let i = s.day + 1; i < 7; i++) future.push(i);
   if(s.isToday && plannedReal && future.length){
@@ -2693,6 +3154,7 @@ function finishOwn(){
   if(!document.getElementById("todayCard").hidden) renderToday();
   renderHistory(); renderWeek();
   celebrate();
+  buddySay("Own");
 }
 function undoOwnMove(e){
   if(!e || !e.ownMoved) return;
@@ -2791,14 +3253,16 @@ document.getElementById("pauBtn").addEventListener("click", ()=>{
     localStorage.setItem("hx_log", JSON.stringify(log));
   }catch(e){}
   renderDone(); renderHistory(); renderWeek();
+  renderStudioState(lastPlanKey);
   celebrate();
+  buddySay(lastPlanKey === "studio" ? "Studio" : lastPlanKey === "rest" ? "Rest" : "Pau");
 });
 document.getElementById("undoDoneBtn").addEventListener("click", ()=>{
   try{
     const log = readLog(), k = dayKey();
     if(log[k]){
       if(log[k].own){ undoOwnMove(log[k]); log[k].planKey = log[k].ownPlanned || log[k].planKey; delete log[k].own; delete log[k].ownPlanned; }
-      delete log[k].done; delete log[k].doneLevel; delete log[k].donePlan;
+      delete log[k].done; delete log[k].doneLevel; delete log[k].donePlan; delete log[k].studio;
       localStorage.setItem("hx_log", JSON.stringify(log));
     }
   }catch(e){}
@@ -3239,7 +3703,7 @@ function renderHistory(){
     const row = document.createElement("div");
     row.className = "history-row";
     row.innerHTML = `<div class="history-badge" style="background:${color}">${r === null ? "–" : r}</div>
-      <div class="history-main"><div class="history-date">${dateKey}${e.done ? `<span class="h-done">✓ ${T[lang].logDone}</span>` : ""}${e.done && e.doneLevel > 0 ? `<span class="h-stars" aria-label="${e.doneLevel} ★">${starStr(e.doneLevel)}</span>` : ""}${e.sick ? `<span class="sick-tag${e.sick === 1 ? " cold" : ""}">${T[lang][e.sick === 2 ? "sickTagFull" : "sickTagCold"]}</span>` : ""}${e.own ? `<span class="own-tag">${T[lang].ownTag}</span>` : ""}${e.bonusDone ? `<span class="h-bonus">${T[lang].logBonus}</span>` : ""}</div><div class="history-meta">${e.own ? esc(ownTitle(e.own) + " · " + ownSummary(e.own)) + (parts.length ? "<br>" : "") : ""}${parts.join(" · ")}</div></div>
+      <div class="history-main"><div class="history-date">${dateKey}${e.done ? `<span class="h-done">✓ ${T[lang].logDone}</span>` : ""}${e.done && e.doneLevel > 0 ? `<span class="h-stars" aria-label="${e.doneLevel} ★">${starStr(e.doneLevel)}</span>` : ""}${e.planKey === "studio" && !e.own ? `<span class="studio-tag">${T[lang].studioTag}</span>` : ""}${e.sick ? `<span class="sick-tag${e.sick === 1 ? " cold" : ""}">${T[lang][e.sick === 2 ? "sickTagFull" : "sickTagCold"]}</span>` : ""}${e.own ? `<span class="own-tag">${T[lang].ownTag}</span>` : ""}${e.bonusDone ? `<span class="h-bonus">${T[lang].logBonus}</span>` : ""}</div><div class="history-meta">${e.studio ? esc(T[lang].studioShort[e.studio.type] + (e.studio.effort ? " · " + T[lang].effWord[e.studio.effort] : "")) + (parts.length ? "<br>" : "") : ""}${e.own ? esc(ownTitle(e.own) + " · " + ownSummary(e.own)) + (parts.length ? "<br>" : "") : ""}${parts.join(" · ")}</div></div>
       <div class="history-loc">${locText}</div>`;
     list.appendChild(row);
   });
@@ -3268,6 +3732,7 @@ function updateWeekSlider(){
 
 function renderWeek(){
   renderYesterday();
+  renderRecap();
   const idx = todayIndex();
   const monday = getMonday();
   const strip = document.getElementById("weekStrip");
